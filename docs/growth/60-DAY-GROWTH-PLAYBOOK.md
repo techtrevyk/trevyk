@@ -251,6 +251,7 @@ We do **not** sell “GEO packages” that promise AI Overview citations.
 - Portfolio UX pass: hero image + project preview stack; alternating case-study splits with section ribbons.
 - Portfolio SEO/AEO: stronger meta + keywords; FAQ + FAQPage JSON-LD; prerender case-study depth; slim public-only jump index (not a second products grid); KIDUART hero upgraded to portfolio desk visual + brand gallery.
 - Portfolio polish: AI-style floating hero visual + float motion; case-study images contained (no full-bleed stretch); Sports Academy product-direction visual; richer scroll transitions.
+- Portfolio motion pass: hero 3D pointer parallax + word blur reveal + CTA shimmer; index slide/hover zoom; case-study clip-path + scroll parallax + staggered chips/delivered.
 
 ## Next actions (agent do these in order)
 

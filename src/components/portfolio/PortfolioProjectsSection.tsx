@@ -1,6 +1,13 @@
+import { useRef } from "react";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import {
   PORTFOLIO_FAQS,
   PORTFOLIO_PROJECTS,
@@ -13,6 +20,8 @@ import { WorkGuideFaqSection } from "../work/WorkGuideFaqSection";
 const PUBLIC_PROJECTS = PORTFOLIO_PROJECTS.filter((p) => !p.confidential);
 const CONFIDENTIAL_COUNT = PORTFOLIO_PROJECTS.filter((p) => p.confidential)
   .length;
+
+const easeOut = [0.16, 1, 0.3, 1] as const;
 
 function statusTone(status: PortfolioStatus): string {
   if (status === "live")
@@ -38,39 +47,60 @@ function ProjectCta({
   cta: PortfolioProject["primaryCta"];
   primary?: boolean;
 }) {
+  const reduceMotion = useReducedMotion() ?? false;
   const className = primary
-    ? "group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] px-5 py-2.5 font-heading text-sm font-semibold text-[#1E1024] shadow-[0_8px_26px_rgba(232,169,194,0.28)] transition hover:brightness-105"
+    ? "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] px-5 py-2.5 font-heading text-sm font-semibold text-[#1E1024] shadow-[0_8px_26px_rgba(232,169,194,0.28)]"
     : "group inline-flex items-center gap-2 rounded-full border border-[#B9A6D1]/38 bg-[#1E1024]/50 px-5 py-2.5 font-heading text-sm font-semibold text-[#F8F6FB] transition hover:border-[#E8A9C2]/50 hover:text-[#E8A9C2]";
 
   const inner = (
     <>
-      <span>{cta.label}</span>
-      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      {primary && !reduceMotion ? (
+        <motion.span
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+          initial={{ x: "-120%" }}
+          whileHover={{ x: "120%" }}
+          transition={{ duration: 0.55 }}
+          aria-hidden
+        />
+      ) : null}
+      <span className="relative">{cta.label}</span>
+      <ArrowUpRight
+        className="relative h-3.5 w-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        aria-hidden
+      />
     </>
   );
 
   if (cta.external) {
     return (
-      <a
+      <motion.a
         href={cta.href}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => soundEngine.playClick("soft")}
         className={className}
+        whileHover={reduceMotion ? undefined : { scale: 1.04, y: -2 }}
+        whileTap={reduceMotion ? undefined : { scale: 0.97 }}
       >
         {inner}
-      </a>
+      </motion.a>
     );
   }
 
   return (
-    <Link
-      to={cta.href}
-      onClick={() => soundEngine.playClick("soft")}
-      className={className}
+    <motion.div
+      whileHover={reduceMotion ? undefined : { scale: 1.04, y: -2 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+      className="inline-flex"
     >
-      {inner}
-    </Link>
+      <Link
+        to={cta.href}
+        onClick={() => soundEngine.playClick("soft")}
+        className={className}
+      >
+        {inner}
+      </Link>
+    </motion.div>
   );
 }
 
@@ -85,7 +115,13 @@ function PortfolioIndex() {
       className="relative scroll-mt-24 border-t border-[#B9A6D1]/12 bg-[#160a1c] py-12 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <motion.div
+          className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.65, ease: easeOut }}
+        >
           <div>
             <p className="font-mono-accent text-[11px] uppercase tracking-[0.24em] text-[#E8A9C2]">
               Featured case studies
@@ -113,27 +149,41 @@ function PortfolioIndex() {
               + {CONFIDENTIAL_COUNT} confidential below
             </p>
           ) : null}
-        </div>
+        </motion.div>
 
         <ul className="mt-8 divide-y divide-[#B9A6D1]/15 border-y border-[#B9A6D1]/15">
           {PUBLIC_PROJECTS.map((project, i) => (
             <motion.li
               key={project.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
+              initial={
+                reduceMotion
+                  ? false
+                  : { opacity: 0, x: -28, filter: "blur(6px)" }
+              }
+              whileInView={
+                reduceMotion
+                  ? undefined
+                  : { opacity: 1, x: 0, filter: "blur(0px)" }
+              }
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.55, delay: i * 0.1, ease: easeOut }}
             >
-              <a
+              <motion.a
                 href={`#${project.id}`}
                 onClick={() => soundEngine.playClick("soft")}
-                className="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 py-4 sm:grid-cols-[5.5rem_6.5rem_1fr_auto_auto] sm:gap-5 sm:py-5"
+                className="group relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 py-4 sm:grid-cols-[5.5rem_6.5rem_1fr_auto_auto] sm:gap-5 sm:py-5"
+                whileHover={reduceMotion ? undefined : { x: 8 }}
+                transition={{ type: "spring", stiffness: 320, damping: 26 }}
               >
+                <span
+                  className="pointer-events-none absolute inset-y-2 left-0 w-0 rounded-full bg-[#E8A9C2]/50 transition-all duration-300 group-hover:w-[3px]"
+                  aria-hidden
+                />
                 <span className="font-mono-accent text-sm text-[#E8A9C2]">
                   {project.index}
                 </span>
                 <span className="hidden overflow-hidden rounded-lg border border-[#B9A6D1]/25 sm:block">
-                  <img
+                  <motion.img
                     src={project.visualSrc}
                     alt=""
                     className={`aspect-[16/10] w-full ${
@@ -142,6 +192,10 @@ function PortfolioIndex() {
                         : "object-cover"
                     }`}
                     loading="lazy"
+                    whileHover={
+                      reduceMotion ? undefined : { scale: 1.12 }
+                    }
+                    transition={{ duration: 0.5, ease: easeOut }}
                   />
                 </span>
                 <span className="min-w-0">
@@ -157,13 +211,124 @@ function PortfolioIndex() {
                 >
                   {project.statusLabel}
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#B9A6D1] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E8A9C2]" />
-              </a>
+                <ArrowUpRight className="h-4 w-4 text-[#B9A6D1] transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#E8A9C2]" />
+              </motion.a>
             </motion.li>
           ))}
         </ul>
       </div>
     </section>
+  );
+}
+
+function CaseStudyVisual({
+  project,
+  reduceMotion,
+  flip,
+}: {
+  project: PortfolioProject;
+  reduceMotion: boolean;
+  flip: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const rawY = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const rawScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.92, 1, 1.03]);
+  const y = useSpring(rawY, { stiffness: 90, damping: 22 });
+  const scale = useSpring(rawScale, { stiffness: 90, damping: 22 });
+
+  return (
+    <motion.div
+      ref={ref}
+      className={`relative flex items-center justify-center lg:col-span-5 ${
+        flip ? "lg:order-2" : "lg:order-1"
+      }`}
+      initial={
+        reduceMotion
+          ? false
+          : { opacity: 0, x: flip ? 48 : -48, rotate: flip ? 2 : -2 }
+      }
+      whileInView={
+        reduceMotion ? undefined : { opacity: 1, x: 0, rotate: 0 }
+      }
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.85, ease: easeOut }}
+    >
+      {project.confidential ? (
+        <motion.div
+          className="flex aspect-[4/3] w-full max-w-md flex-col items-center justify-center gap-4 rounded-3xl border border-[#B9A6D1]/25 bg-[#120a14]"
+          whileHover={reduceMotion ? undefined : { scale: 1.02 }}
+        >
+          <motion.div
+            className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#B9A6D1]/35 bg-[#1E1024] text-[#E8A9C2]"
+            animate={
+              reduceMotion
+                ? undefined
+                : { rotate: [0, -6, 6, 0], scale: [1, 1.05, 1] }
+            }
+            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Lock className="h-7 w-7" aria-hidden />
+          </motion.div>
+          <p className="font-mono-accent text-xs uppercase tracking-[0.22em] text-[#B9A6D1]">
+            NDA locked
+          </p>
+        </motion.div>
+      ) : (
+        <div className="relative w-full max-w-md">
+          <motion.div
+            className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[#6B4A87]/28 blur-3xl"
+            animate={
+              reduceMotion
+                ? undefined
+                : { opacity: [0.35, 0.7, 0.35], scale: [0.96, 1.05, 0.96] }
+            }
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            aria-hidden
+          />
+          <motion.div
+            className="relative overflow-hidden rounded-2xl border border-[#B9A6D1]/28 bg-[#1E1024]/80 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:p-4"
+            style={reduceMotion ? undefined : { y, scale }}
+            whileHover={
+              reduceMotion
+                ? undefined
+                : { y: -10, rotate: flip ? -1.5 : 1.5, scale: 1.03 }
+            }
+            transition={{ type: "spring", stiffness: 220, damping: 18 }}
+          >
+            <motion.div
+              className="overflow-hidden rounded-xl"
+              initial={
+                reduceMotion
+                  ? false
+                  : { clipPath: "inset(12% 12% 12% 12% round 12px)" }
+              }
+              whileInView={
+                reduceMotion
+                  ? undefined
+                  : { clipPath: "inset(0% 0% 0% 0% round 12px)" }
+              }
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.9, ease: easeOut, delay: 0.1 }}
+            >
+              <img
+                src={project.visualSrc}
+                alt={project.visualAlt}
+                className={`mx-auto h-auto w-full rounded-xl ${
+                  project.id === "agl-creatives"
+                    ? "max-h-[280px] object-contain bg-[#0f0c1c] p-6 sm:max-h-[320px]"
+                    : "max-h-[320px] object-contain object-center sm:max-h-[360px]"
+                }`}
+                loading="lazy"
+              />
+            </motion.div>
+          </motion.div>
+        </div>
+      )}
+    </motion.div>
   );
 }
 
@@ -180,17 +345,29 @@ function CaseStudy({
     <motion.article
       id={project.id}
       className={`scroll-mt-28 border-t border-[#B9A6D1]/12 ${sectionTone(project.status)}`}
-      initial={reduceMotion ? false : { opacity: 0, y: 36 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.5 }}
     >
-      <div className="border-b border-[#B9A6D1]/12 bg-black/25">
+      <motion.div
+        className="border-b border-[#B9A6D1]/12 bg-black/25"
+        initial={reduceMotion ? false : { opacity: 0, y: -12 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.45, ease: easeOut }}
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono-accent text-sm text-[#E8A9C2]">
+            <motion.span
+              className="font-mono-accent text-sm text-[#E8A9C2]"
+              initial={reduceMotion ? false : { scale: 0.7, opacity: 0 }}
+              whileInView={reduceMotion ? undefined : { scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 260, damping: 16 }}
+            >
               {project.index}
-            </span>
+            </motion.span>
             <span className="h-4 w-px bg-[#B9A6D1]/30" aria-hidden />
             <span className="font-heading text-sm font-semibold text-[#F8F6FB]">
               {project.name}
@@ -205,63 +382,31 @@ function CaseStudy({
             {project.meta.type} · {project.meta.year}
           </p>
         </div>
-      </div>
+      </motion.div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
-        <motion.div
-          className={`relative flex items-center justify-center lg:col-span-5 ${
-            flip ? "lg:order-2" : "lg:order-1"
-          }`}
-          initial={reduceMotion ? false : { opacity: 0, x: flip ? 28 : -28 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {project.confidential ? (
-            <div className="flex aspect-[4/3] w-full max-w-md flex-col items-center justify-center gap-4 rounded-3xl border border-[#B9A6D1]/25 bg-[#120a14]">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#B9A6D1]/35 bg-[#1E1024] text-[#E8A9C2]">
-                <Lock className="h-7 w-7" aria-hidden />
-              </div>
-              <p className="font-mono-accent text-xs uppercase tracking-[0.22em] text-[#B9A6D1]">
-                NDA locked
-              </p>
-            </div>
-          ) : (
-            <div className="relative w-full max-w-md">
-              <div
-                className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[#6B4A87]/28 blur-3xl"
-                aria-hidden
-              />
-              <motion.div
-                className="relative overflow-hidden rounded-2xl border border-[#B9A6D1]/28 bg-[#1E1024]/80 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:p-4"
-                whileHover={
-                  reduceMotion ? undefined : { y: -6, scale: 1.015 }
-                }
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <img
-                  src={project.visualSrc}
-                  alt={project.visualAlt}
-                  className={`mx-auto h-auto w-full rounded-xl ${
-                    project.id === "agl-creatives"
-                      ? "max-h-[280px] object-contain bg-[#0f0c1c] p-6 sm:max-h-[320px]"
-                      : "max-h-[320px] object-contain object-center sm:max-h-[360px]"
-                  }`}
-                  loading="lazy"
-                />
-              </motion.div>
-            </div>
-          )}
-        </motion.div>
+        <CaseStudyVisual
+          project={project}
+          reduceMotion={reduceMotion}
+          flip={flip}
+        />
 
         <motion.div
           className={`flex flex-col justify-center lg:col-span-7 ${
             flip ? "lg:order-1" : "lg:order-2"
           }`}
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          initial={
+            reduceMotion
+              ? false
+              : { opacity: 0, y: 36, filter: "blur(8px)" }
+          }
+          whileInView={
+            reduceMotion
+              ? undefined
+              : { opacity: 1, y: 0, filter: "blur(0px)" }
+          }
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, delay: 0.08, ease: easeOut }}
         >
           <h3 className="font-heading text-3xl font-bold tracking-tight text-[#F8F6FB] sm:text-4xl">
             {project.name}
@@ -282,10 +427,19 @@ function CaseStudy({
               <motion.div
                 key={label}
                 className="rounded-xl border border-[#B9A6D1]/18 bg-[#1E1024]/55 px-3.5 py-3"
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                initial={
+                  reduceMotion ? false : { opacity: 0, y: 18, scale: 0.96 }
+                }
+                whileInView={
+                  reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
+                }
                 viewport={{ once: true }}
-                transition={{ delay: 0.12 + i * 0.06, duration: 0.4 }}
+                transition={{ delay: 0.14 + i * 0.07, duration: 0.45, ease: easeOut }}
+                whileHover={
+                  reduceMotion
+                    ? undefined
+                    : { y: -3, borderColor: "rgba(232,169,194,0.45)" }
+                }
               >
                 <dt className="font-mono-accent text-[10px] uppercase tracking-[0.16em] text-[#B9A6D1]">
                   {label}
@@ -302,25 +456,48 @@ function CaseStudy({
               Stack
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {project.meta.stack.map((item) => (
-                <span
+              {project.meta.stack.map((item, i) => (
+                <motion.span
                   key={item}
                   className="rounded-full border border-[#B9A6D1]/28 bg-[#1E1024]/80 px-2.5 py-1 font-mono-accent text-[10px] text-[#D8CCE6]"
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
+                  whileInView={
+                    reduceMotion ? undefined : { opacity: 1, scale: 1 }
+                  }
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.05, type: "spring", stiffness: 280, damping: 18 }}
+                  whileHover={
+                    reduceMotion
+                      ? undefined
+                      : { scale: 1.08, borderColor: "rgba(232,169,194,0.55)" }
+                  }
                 >
                   {item}
-                </span>
+                </motion.span>
               ))}
             </div>
           </div>
 
-          <p className="mt-7 text-[15px] leading-relaxed text-[#E7E1F0]">
+          <motion.p
+            className="mt-7 text-[15px] leading-relaxed text-[#E7E1F0]"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+          >
             <span className="font-semibold text-[#E8A9C2]">Brief. </span>
             {project.brief}
-          </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#D8CCE6]">
+          </motion.p>
+          <motion.p
+            className="mt-4 text-[15px] leading-relaxed text-[#D8CCE6]"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.28, duration: 0.5 }}
+          >
             <span className="font-semibold text-[#E8A9C2]">Approach. </span>
             {project.approach}
-          </p>
+          </motion.p>
 
           {!project.confidential ? (
             <>
@@ -328,14 +505,30 @@ function CaseStudy({
                 Delivered
               </h4>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {project.delivered.map((item) => (
-                  <li
+                {project.delivered.map((item, i) => (
+                  <motion.li
                     key={item}
                     className="flex gap-2 text-sm leading-snug text-[#C4B4D8]"
+                    initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                    whileInView={
+                      reduceMotion ? undefined : { opacity: 1, x: 0 }
+                    }
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.15 + i * 0.05, duration: 0.35 }}
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E8A9C2]" />
+                    <motion.span
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E8A9C2]"
+                      initial={reduceMotion ? false : { scale: 0 }}
+                      whileInView={reduceMotion ? undefined : { scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        delay: 0.2 + i * 0.05,
+                        type: "spring",
+                        stiffness: 400,
+                      }}
+                    />
                     {item}
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
 
@@ -343,13 +536,22 @@ function CaseStudy({
                 Scope
               </h4>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {project.modulesOrScope.map((item) => (
-                  <li
+                {project.modulesOrScope.map((item, i) => (
+                  <motion.li
                     key={item}
                     className="rounded-full border border-[#B9A6D1]/28 bg-[#2A1830]/70 px-3 py-1.5 font-mono-accent text-[11px] text-[#D8CCE6]"
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    whileInView={
+                      reduceMotion ? undefined : { opacity: 1, y: 0 }
+                    }
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.12 + i * 0.04 }}
+                    whileHover={
+                      reduceMotion ? undefined : { y: -2, scale: 1.05 }
+                    }
                   >
                     {item}
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </>
@@ -361,24 +563,35 @@ function CaseStudy({
             </p>
           ) : null}
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <motion.div
+            className="mt-8 flex flex-wrap gap-3"
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.25, duration: 0.45 }}
+          >
             <ProjectCta cta={project.primaryCta} primary />
             {project.secondaryCta ? (
               <ProjectCta cta={project.secondaryCta} />
             ) : null}
             {project.liveUrl ? (
-              <a
+              <motion.a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => soundEngine.playClick("soft")}
-                className="inline-flex items-center gap-2 rounded-full border border-[#F8F6FB]/25 px-4 py-2.5 font-heading text-xs font-semibold text-[#F8F6FB] transition hover:border-[#E8A9C2] hover:text-[#E8A9C2]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F8F6FB]/25 px-4 py-2.5 font-heading text-xs font-semibold text-[#F8F6FB]"
+                whileHover={
+                  reduceMotion
+                    ? undefined
+                    : { borderColor: "rgba(232,169,194,1)", color: "#E8A9C2", y: -2 }
+                }
               >
                 Live site
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-              </a>
+              </motion.a>
             ) : null}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
 
@@ -388,18 +601,32 @@ function CaseStudy({
             {project.gallery.map((shot, i) => (
               <motion.figure
                 key={shot.src}
-                className="overflow-hidden rounded-2xl border border-[#B9A6D1]/20 bg-[#1E1024]/50"
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                className="group overflow-hidden rounded-2xl border border-[#B9A6D1]/20 bg-[#1E1024]/50"
+                initial={
+                  reduceMotion
+                    ? false
+                    : { opacity: 0, y: 28, rotate: i % 2 === 0 ? -1.5 : 1.5 }
+                }
+                whileInView={
+                  reduceMotion
+                    ? undefined
+                    : { opacity: 1, y: 0, rotate: 0 }
+                }
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: i * 0.08, duration: 0.45 }}
-                whileHover={reduceMotion ? undefined : { y: -6, scale: 1.02 }}
+                transition={{ delay: i * 0.1, duration: 0.55, ease: easeOut }}
+                whileHover={
+                  reduceMotion ? undefined : { y: -10, scale: 1.03 }
+                }
               >
-                <img
+                <motion.img
                   src={shot.src}
                   alt={shot.alt}
                   className="aspect-[16/10] w-full object-cover"
                   loading="lazy"
+                  whileHover={
+                    reduceMotion ? undefined : { scale: 1.1 }
+                  }
+                  transition={{ duration: 0.55, ease: easeOut }}
                 />
               </motion.figure>
             ))}
@@ -427,7 +654,13 @@ export function PortfolioProjectsSection() {
 
       <WorkGuideFaqSection faqs={[...PORTFOLIO_FAQS]} />
 
-      <section className="border-t border-[#B9A6D1]/12 bg-[#160a1c] px-4 py-16 text-center sm:px-6 sm:py-20">
+      <motion.section
+        className="border-t border-[#B9A6D1]/12 bg-[#160a1c] px-4 py-16 text-center sm:px-6 sm:py-20"
+        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.65, ease: easeOut }}
+      >
         <p className="font-mono-accent text-[11px] uppercase tracking-[0.24em] text-[#E8A9C2]">
           Next
         </p>
@@ -439,23 +672,33 @@ export function PortfolioProjectsSection() {
           custom builds and partnerships start with a clear scope.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/contact"
-            onClick={() => soundEngine.playClick("soft")}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] px-6 py-3 font-heading text-sm font-semibold text-[#1E1024]"
+          <motion.div
+            whileHover={reduceMotion ? undefined : { scale: 1.05, y: -2 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
           >
-            Discuss your project
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </Link>
-          <Link
-            to="/our-products"
-            onClick={() => soundEngine.playClick("soft")}
-            className="inline-flex items-center gap-2 rounded-full border border-[#B9A6D1]/40 px-6 py-3 font-heading text-sm font-semibold text-[#F8F6FB]"
+            <Link
+              to="/contact"
+              onClick={() => soundEngine.playClick("soft")}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] px-6 py-3 font-heading text-sm font-semibold text-[#1E1024]"
+            >
+              Discuss your project
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </motion.div>
+          <motion.div
+            whileHover={reduceMotion ? undefined : { scale: 1.04, y: -2 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
           >
-            View products
-          </Link>
+            <Link
+              to="/our-products"
+              onClick={() => soundEngine.playClick("soft")}
+              className="inline-flex items-center gap-2 rounded-full border border-[#B9A6D1]/40 px-6 py-3 font-heading text-sm font-semibold text-[#F8F6FB]"
+            >
+              View products
+            </Link>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     </>
   );
 }
