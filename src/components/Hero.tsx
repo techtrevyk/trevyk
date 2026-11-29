@@ -163,7 +163,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={() => soundEngine.playClick("soft")}
                 className="inline-flex items-center space-x-2 px-5 py-3 rounded-full text-xs sm:text-sm font-heading font-semibold text-[#F8F6FB] bg-[#1E1024] border border-[#B9A6D1]/50 hover:border-[#E8A9C2]/75 transition-all interactive-target"
               >
-                <span>Explore our work</span>
+                <span>View portfolio</span>
               </Link>
 
               <Link

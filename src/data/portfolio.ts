@@ -1,104 +1,182 @@
 /**
- * Audit-approved portfolio scope only (P0).
- * Do not add projects, ROI, testimonials, or client counts here.
+ * Portfolio = shipped / in-progress case studies (client + product builds).
+ * Products catalogue (`/our-products`) = what we sell — keep those lanes separate.
  */
-export type PortfolioStatus = "live" | "under-development" | "client";
+export type PortfolioStatus =
+  | "live"
+  | "under-development"
+  | "client"
+  | "confidential";
 
 export type PortfolioProject = {
   id: string;
+  index: string;
   name: string;
+  tagline: string;
   status: PortfolioStatus;
   statusLabel: string;
-  classification: string;
-  problem: string;
-  solution: string;
-  features: string[];
+  /** Meta rail — agency case-study style */
+  meta: {
+    type: string;
+    year: string;
+    role: string;
+    duration: string;
+    stack: string[];
+  };
+  brief: string;
+  approach: string;
+  delivered: string[];
+  modulesOrScope: string[];
   visualSrc: string;
   visualAlt: string;
-  /** Honest note when imagery is not a production screenshot */
+  gallery?: { src: string; alt: string }[];
   visualNote?: string;
+  liveUrl?: string;
   primaryCta: { label: string; href: string; external?: boolean };
   secondaryCta?: { label: string; href: string; external?: boolean };
+  confidential?: boolean;
 };
 
 export const PORTFOLIO_INTRO = {
-  eyebrow: "Our work",
-  title: "Three projects. Clear status.",
-  lead: "Only work we can stand behindlive product, work in progress, and a shipped client site. Transparent status on every card.",
+  eyebrow: "Portfolio · Case studies",
+  title: "Selected work.",
+  lead: "Software and website case studies from Trevyk—school ERP, client sites, and products in build. Each study lists stack, duration, and status. Sellable products stay on Our Products.",
 } as const;
+
+/** Visible FAQ — keep in sync with FAQPage JSON-LD on /portfolio. */
+export const PORTFOLIO_FAQS = [
+  {
+    question: "What is on the Trevyk portfolio page?",
+    answer:
+      "Case studies of shipped and in-progress work: KIDUART school ERP (live on kiduart.com), the AGL Creatives client website, Sports Academy Management (under development), and confidential engagements under NDA. Stack, role, duration, and status are listed on each study.",
+  },
+  {
+    question: "Is the portfolio the same as Our Products?",
+    answer:
+      "No. /portfolio shows how we built and delivered work. /our-products is the catalogue of products Trevyk sells (KIDUART and Sports Academy in build). Client sites and NDA work appear only on the portfolio.",
+  },
+  {
+    question: "Can I see KIDUART before talking to Trevyk?",
+    answer:
+      "Yes. Book a demo and explore the live product on kiduart.com. This portfolio page explains the build story; kiduart.com is the product experience.",
+  },
+  {
+    question: "Do you publish every client project?",
+    answer:
+      "Only with permission. Some engagements stay confidential. We can walk through fit on a discovery call without naming restricted clients.",
+  },
+] as const;
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "kiduart",
-    name: "KIDUART  Kids’ Smart Aura",
+    index: "01",
+    name: "KIDUART",
+    tagline: "Cloud school ERP — Kids’ Smart Aura",
     status: "live",
     statusLabel: "Live product",
-    classification: "Proprietary school ERP",
-    problem:
-      "Schools juggle admissions, fees, attendance, exams, and parent updates across spreadsheets and chat threads.",
-    solution:
-      "One cloud ERP for the Indian school yearroles that match real staff, modules that follow the calendar, demos on kiduart.com.",
-    features: [
-      "Admissions & student records",
-      "Fees & receipts",
-      "Manual attendance",
-      "Exams & reports",
-      "Parent communication",
+    meta: {
+      type: "Proprietary product",
+      year: "Live",
+      role: "Product design & full-stack engineering",
+      duration: "Ongoing product (multi-year modules)",
+      stack: [
+        "React / TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Role-based access",
+        "Cloud hosting",
+      ],
+    },
+    brief:
+      "Indian schools were running the year across spreadsheets, WhatsApp groups, and paper registers—admissions, fees, attendance, exams, and parent updates never shared one record.",
+    approach:
+      "We built KIDUART as a cloud school management system that follows the real school calendar: enquiry → student profile → classes → attendance → exams → fees → parent communication, with role permissions and audit trails. Product demos and the full journey live on kiduart.com.",
+    delivered: [
+      "12-step school-year journey in the live product",
+      "Admissions pipeline with enquiry → registration",
+      "Fees ledger with online + counter payments",
+      "Attendance with same-day parent visibility",
+      "Exams, report cards, transport, library, HR modules",
+      "Parent communication with delivery trail",
     ],
-    visualSrc: "/images/our-products/kiduart-card-visual.jpg",
-    visualAlt: "Kiduart school ERP product visual",
+    modulesOrScope: [
+      "Admissions",
+      "Student records",
+      "Attendance",
+      "Exams & results",
+      "Fees & finance",
+      "Parent apps / notices",
+      "Transport",
+      "Library",
+      "HR & payroll",
+      "Multi-campus HQ",
+    ],
+    visualSrc: "/images/portfolio/kiduart-hero.jpg",
+    visualAlt:
+      "School ERP dashboard on laptop — portfolio visual for KIDUART case study",
+    visualNote:
+      "Portfolio presentation visual of a school ERP desk (modules match what KIDUART ships). Live product UI and demos: kiduart.com.",
+    gallery: [
+      {
+        src: "/images/portfolio/kiduart-frame.jpg",
+        alt: "KIDUART brand frame — school lab and product character from kiduart.com",
+      },
+      {
+        src: "/images/portfolio/kiduart-gallery-campus.jpg",
+        alt: "Modern learning campus atmosphere used in KIDUART marketing",
+      },
+      {
+        src: "/images/portfolio/kiduart-gallery-finance.jpg",
+        alt: "Fees and payments theme illustration from KIDUART brand set",
+      },
+    ],
+    liveUrl: "https://kiduart.com",
     primaryCta: {
-      label: "Book a Kiduart demo",
+      label: "Open kiduart.com",
       href: "https://kiduart.com",
       external: true,
     },
     secondaryCta: {
-      label: "Product overview",
+      label: "Product page on Trevyk",
       href: "/our-products",
     },
   },
   {
-    id: "sports-academy",
-    name: "Sports Academy Management Software",
-    status: "under-development",
-    statusLabel: "Under development",
-    classification: "Product in build",
-    problem:
-      "Academies need one place for batches, memberships, schedules, and coach workflowswithout bolting three tools together.",
-    solution:
-      "A management product for sports academies: enrolment, batch planning, attendance for sessions, and staff viewsshipping in stages.",
-    features: [
-      "Batch & membership workflows (in build)",
-      "Session scheduling",
-      "Coach / staff views",
-      "Enquiry → enrolment path",
-    ],
-    visualSrc: "/images/our-products/card-custom-software.jpg",
-    visualAlt: "Sports academy product direction preview",
-    visualNote:
-      "Preview imagery for product directionnot a live academy screenshot. Status: under development.",
-    primaryCta: {
-      label: "Ask about this build",
-      href: "/contact",
-    },
-  },
-  {
     id: "agl-creatives",
+    index: "02",
     name: "AGL Creatives",
+    tagline: "Design · Print · Pack — client website",
     status: "client",
     statusLabel: "Client project",
-    classification: "Client website",
-    problem:
-      "A packaging and print brand needed a clear public site for formats, capabilities, quotes, and contactwithout a cluttered brochure maze.",
-    solution:
-      "A focused marketing site: product formats, print capabilities, quote and contact flows in one journey.",
-    features: [
-      "Design · print · pack story",
-      "Product catalogue pages",
-      "Quote & contact paths",
+    meta: {
+      type: "Client website",
+      year: "2025–2026",
+      role: "UI/UX, front-end, content structure",
+      duration: "Scoped marketing site build",
+      stack: ["React", "Vite", "Motion / scroll UX", "Responsive layout"],
+    },
+    brief:
+      "AGL Creatives (Faridabad) needed a public site that sells packaging with purpose—custom boxes, precision print, eco materials, and a clear path to a quote—without a cluttered brochure maze.",
+    approach:
+      "We structured the story around three disciplines (design, print, pack), product formats, a production process, and enquiry CTAs. Dark premium brand language matches their packaging positioning. Live site: aglcreatives.in.",
+    delivered: [
+      "Hero + brand trust strip for packaged brands",
+      "Discipline pages: packaging design, commercial print, finishing",
+      "Format catalogue entry points (boxes, labels, retail/e-com)",
+      "Process steps from sizing → sample → print → dispatch",
+      "Quote / contact flows with WhatsApp and email paths",
     ],
-    visualSrc: "/images/our-products/card-web-development.jpg",
-    visualAlt: "AGL Creatives website preview",
+    modulesOrScope: [
+      "Brand storytelling",
+      "Service disciplines",
+      "Format explorer",
+      "Quote & contact",
+      "Mobile-first layout",
+    ],
+    visualSrc: "/images/portfolio/agl-hero.png",
+    visualAlt: "AGL Creatives brand mark from aglcreatives.in",
+    liveUrl: "https://www.aglcreatives.in/",
     primaryCta: {
       label: "Visit AGL Creatives",
       href: "https://www.aglcreatives.in/",
@@ -106,6 +184,102 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     },
     secondaryCta: {
       label: "Discuss a similar site",
+      href: "/contact",
+    },
+  },
+  {
+    id: "sports-academy",
+    index: "03",
+    name: "Sports Academy Management",
+    tagline: "Batches, memberships, coaches — product in build",
+    status: "under-development",
+    statusLabel: "Under development",
+    meta: {
+      type: "Product in build",
+      year: "In progress",
+      role: "Product + engineering",
+      duration: "Phased releases (not production adoption)",
+      stack: ["Web app", "Workflow modules", "Role views", "Enquiry → enrolment"],
+    },
+    brief:
+      "Sports academies need one place for batches, memberships, session schedules, and coach workflows—without stitching three tools together.",
+    approach:
+      "We are shipping a management product in stages: enrolment and batches first, then session attendance and staff views. Status is clearly under development—this is not a claim of live academy rollouts.",
+    delivered: [
+      "Batch & membership workflow design (in build)",
+      "Session scheduling model",
+      "Coach / staff view structure",
+      "Enquiry → enrolment path",
+    ],
+    modulesOrScope: [
+      "Batches",
+      "Memberships",
+      "Schedules",
+      "Coach views",
+      "Enquiries",
+    ],
+    visualSrc: "/images/portfolio/sports-academy-hero.jpg",
+    visualAlt: "Sports academy product direction preview",
+    visualNote:
+      "Product-direction preview—not a live academy screenshot. Under development.",
+    primaryCta: {
+      label: "Ask about this build",
+      href: "/contact",
+    },
+  },
+  {
+    id: "confidential-a",
+    index: "04",
+    name: "Confidential engagement",
+    tagline: "Under NDA — details on request",
+    status: "confidential",
+    statusLabel: "Confidential",
+    meta: {
+      type: "Client / product (NDA)",
+      year: "Active",
+      role: "Scoped engineering",
+      duration: "Undisclosed",
+      stack: ["Custom stack", "Private delivery"],
+    },
+    brief:
+      "A live engagement we cannot name publicly. Scope, screens, and outcomes stay behind NDA.",
+    approach:
+      "We share a walkthrough only after a discovery call and mutual confidentiality.",
+    delivered: ["Scoped delivery under NDA"],
+    modulesOrScope: ["Private"],
+    visualSrc: "/images/portfolio/confidential-1.jpg",
+    visualAlt: "Confidential project visual placeholder",
+    confidential: true,
+    primaryCta: {
+      label: "Request a private brief",
+      href: "/contact",
+    },
+  },
+  {
+    id: "confidential-b",
+    index: "05",
+    name: "Confidential engagement",
+    tagline: "Under NDA — details on request",
+    status: "confidential",
+    statusLabel: "Confidential",
+    meta: {
+      type: "Client / product (NDA)",
+      year: "Active",
+      role: "Scoped engineering",
+      duration: "Undisclosed",
+      stack: ["Custom stack", "Private delivery"],
+    },
+    brief:
+      "Second confidential lane—kept off the public catalogue so we never overclaim proof we cannot show.",
+    approach:
+      "Happy to discuss fit on a call without naming the client until permission exists.",
+    delivered: ["Scoped delivery under NDA"],
+    modulesOrScope: ["Private"],
+    visualSrc: "/images/portfolio/confidential-2.jpg",
+    visualAlt: "Confidential project visual placeholder",
+    confidential: true,
+    primaryCta: {
+      label: "Request a private brief",
       href: "/contact",
     },
   },

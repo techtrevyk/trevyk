@@ -20,11 +20,11 @@ const MILESTONES = [
     icon: Package,
   },
   {
-    title: "Three verified projects",
+    title: "Portfolio case studies",
     detail:
-      "Portfolio publishes Kiduart (live), Sports Academy (under development), and AGL Creatives (client site)clear status on each card.",
+      "Kiduart, AGL Creatives, Sports Academy in build, plus confidential NDA work—with stack and scope on each.",
     href: "/portfolio",
-    cta: "See our work",
+    cta: "Open portfolio",
     icon: Briefcase,
   },
   {

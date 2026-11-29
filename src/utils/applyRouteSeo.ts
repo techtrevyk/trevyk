@@ -18,6 +18,7 @@ import {
 import { SERVICES_DATA } from "../data/services";
 import { getGuide } from "../data/guides";
 import { AI_HUB_FAQS } from "../data/aiHub";
+import { PORTFOLIO_FAQS } from "../data/portfolio";
 
 function upsertMeta(
   selector: string,
@@ -210,9 +211,14 @@ export function applyRouteSeo(pathname: string) {
     upsertJsonLd("ld-portfolio", {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "Trevyk portfolio",
+      name: "Software & website portfolio | Trevyk Technologies",
       url: absoluteUrl("/portfolio"),
       description: getRouteSeo("/portfolio").description,
+      about: [
+        "software development portfolio India",
+        "web development case studies",
+        "school ERP case study",
+      ],
       hasPart: [
         {
           "@type": "SoftwareApplication",
@@ -220,6 +226,15 @@ export function applyRouteSeo(pathname: string) {
           applicationCategory: "BusinessApplication",
           url: KIDUART_URL,
           creativeWorkStatus: "Published",
+          description:
+            "Cloud school ERP case study — admissions, fees, attendance, exams, parent communication.",
+        },
+        {
+          "@type": "WebSite",
+          name: "AGL Creatives client website",
+          url: "https://www.aglcreatives.in/",
+          description:
+            "Client marketing site for packaging design, print, and pack.",
         },
         {
           "@type": "SoftwareApplication",
@@ -227,13 +242,33 @@ export function applyRouteSeo(pathname: string) {
           applicationCategory: "BusinessApplication",
           url: absoluteUrl("/portfolio#sports-academy"),
           creativeWorkStatus: "Incomplete",
-        },
-        {
-          "@type": "WebSite",
-          name: "AGL Creatives",
-          url: "https://www.aglcreatives.in/",
+          description:
+            "Batches, memberships, and coach workflows — product under development.",
         },
       ],
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "KIDUART",
+            url: absoluteUrl("/portfolio#kiduart"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "AGL Creatives",
+            url: absoluteUrl("/portfolio#agl-creatives"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Sports Academy Management",
+            url: absoluteUrl("/portfolio#sports-academy"),
+          },
+        ],
+      },
     });
   } else {
     document.getElementById("ld-portfolio")?.remove();
@@ -285,6 +320,12 @@ export function applyRouteSeo(pathname: string) {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faqPageMainEntity(AI_HUB_FAQS),
+    });
+  } else if (path === "/portfolio") {
+    upsertJsonLd("ld-faq", {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqPageMainEntity(PORTFOLIO_FAQS),
     });
   } else {
     document.getElementById("ld-faq")?.remove();

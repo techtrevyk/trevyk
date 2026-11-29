@@ -245,9 +245,15 @@ We do **not** sell “GEO packages” that promise AI Overview citations.
 
 ---
 
+### 2026-11-29
+
+- Portfolio ≠ Products locked: `/portfolio` case studies; `/our-products` sellable only.
+- Portfolio UX pass: hero image + project preview stack; alternating case-study splits with section ribbons.
+- Portfolio SEO/AEO: stronger meta + keywords; FAQ + FAQPage JSON-LD; prerender case-study depth; slim public-only jump index (not a second products grid); KIDUART hero upgraded to portfolio desk visual + brand gallery.
+
 ## Next actions (agent do these in order)
 
-1. **You:** Deploy Phases A–E.
+1. **You:** Deploy Phases A–E + portfolio redesign.
 2. **You:** GA4 Realtime QA (WhatsApp + test contact + optional mailto); mark `generate_lead` Key event see `docs/growth/PHASE-4-CONVERSION-QA.md`.
 3. **You:** Optional Sports Academy screens; AGL permission reconfirm.
 4. GBP only when a permanent address exists.

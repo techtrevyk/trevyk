@@ -93,7 +93,7 @@ export function LetsBuildTogetherSection() {
               onClick={() => soundEngine.playClick("soft")}
               className="inline-flex items-center gap-2 rounded-full border border-[#B9A6D1]/45 bg-transparent px-6 py-3 font-heading text-sm font-semibold text-[#F8F6FB] transition hover:border-[#E8A9C2]/55 hover:bg-[#2A1830]/40"
             >
-              Explore our work
+              View portfolio
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>

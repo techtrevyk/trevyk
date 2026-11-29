@@ -109,7 +109,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   onClick={() => soundEngine.playClick("soft")}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-transparent border border-[#E8A9C2]/55 text-[#E8A9C2] font-heading text-xs sm:text-sm font-semibold hover:bg-[#E8A9C2]/10"
                 >
-                  Explore our work
+                  View portfolio
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>

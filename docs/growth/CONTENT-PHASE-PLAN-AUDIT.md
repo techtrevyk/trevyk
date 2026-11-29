@@ -61,12 +61,11 @@ Home should **name the outcome** (grow / operate / automate), not list every ind
 - Aligned `home.ts`, SEO `/`, prerender `/`, footer, ServicesTeaser, what-we-do chips.
 - HQ Noida + remote stay quiet (footer/meta), not the lead.
 
-### Phase B Portfolio P0 ✅ shipped structure (2026-11-28)
+### Phase B Portfolio P0 ✅ redesigned (2026-11-29)
 
-- Route `/portfolio` with **only**: Kiduart (live), Sports Academy (under development), AGL Creatives (client = audit “Agile Creatives”).
-- Nav “Our work”, home “Explore our work”, footer, sitemap, prerender, llms, guide CTAs → `/portfolio`.
-- Sports Academy uses product-direction preview imagery + explicit “under development” note (swap when you approve real screens).
-- Owner: confirm AGL naming/permission remains OK; swap Sports Academy screens when ready.
+- **IA:** `/portfolio` = case studies; `/our-products` = sellable products only (Kiduart + Sports Academy in build). AGL + confidential on portfolio only.
+- Nav label **Portfolio**. Editorial index + full-bleed case studies (meta: type/year/role/duration/stack). Kiduart visuals from kiduart.com; AGL mark from aglcreatives.in.
+- Two confidential NDA slots on portfolio.
 
 ### Phase C Tone + catalogue ✅ done (2026-11-28)
 

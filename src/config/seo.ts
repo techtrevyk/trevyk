@@ -35,12 +35,13 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       "AI for business growth, custom AI agents, RAG assistants, generative AI apps, business automation AI, Trevyk AI",
   },
   "/portfolio": {
-    title: "Our Work  Kiduart, Sports Academy, AGL Creatives | Trevyk",
+    title:
+      "Software & Website Portfolio | Case Studies | Trevyk Technologies",
     description:
-      "Three verified projects: Kiduart school ERP (live), Sports Academy management software (under development), and AGL Creatives (client site). Clear statusno padded case studies.",
-    crumb: "Our work",
+      "Trevyk portfolio case studies: KIDUART school ERP (live), AGL Creatives client website, Sports Academy software in build, plus NDA work. Stack, duration, and status on every study—Noida HQ, remote-friendly.",
+    crumb: "Portfolio",
     keywords:
-      "Trevyk portfolio, Kiduart school ERP, sports academy software, AGL Creatives website, custom software portfolio",
+      "software development portfolio India, web development case studies Noida, school ERP case study, custom website portfolio, Kiduart school ERP, Trevyk portfolio, client website development, sports academy software",
   },
   "/solutions": {
     title:
@@ -153,7 +154,7 @@ const ROUTE_SOCIAL_IMAGES: Record<string, string> = {
   "/process": "/images/studio-process.jpg",
   "/who-we-are": "/images/studio-about.jpg",
   "/our-products": "/images/studio-kiduart.jpg",
-  "/portfolio": "/images/work/portfolio-hero.jpg",
+  "/portfolio": "/images/portfolio/kiduart-hero.jpg", // case-study OG: school ERP desk visual
   "/solutions": "/images/work/portfolio-hero.jpg",
 };
 

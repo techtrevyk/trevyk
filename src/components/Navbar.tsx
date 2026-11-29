@@ -96,10 +96,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: "Who we are", path: "/who-we-are", icon: Info },
     { label: "What we do", path: "/what-we-do", icon: Cpu },
     { label: "AI", path: "/ai", icon: MessageSquareCode },
-    { label: "Our work", path: "/portfolio", icon: Briefcase },
+    { label: "Portfolio", path: "/portfolio", icon: Briefcase },
     { label: "Solutions", path: "/solutions", icon: LayoutGrid },
     {
-      label: "Our Products",
+      label: "Products",
       path: "/our-products",
       icon: GraduationCap,
       // label: "Kiduart",

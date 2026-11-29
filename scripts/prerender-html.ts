@@ -18,6 +18,7 @@ import {
   webPageJsonLd,
 } from "../src/config/seo";
 import { AI_HUB_FAQS } from "../src/data/aiHub";
+import { PORTFOLIO_FAQS, PORTFOLIO_PROJECTS } from "../src/data/portfolio";
 import {
   absoluteUrl,
   CANONICAL_SITE_URL,
@@ -54,7 +55,7 @@ const NAV: { href: string; label: string }[] = [
   { href: "/work/ai-agent-vs-chatbot", label: "AI agent vs chatbot" },
   { href: "/work/rag-vs-fine-tuning", label: "RAG vs fine-tuning" },
   { href: "/work/ai-for-schools", label: "AI for schools" },
-  { href: "/portfolio", label: "Our work" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/solutions", label: "Solutions" },
   { href: "/work/interior-architecture", label: "Interior & architecture" },
   { href: "/work/beauty-wellness", label: "Beauty & wellness" },
@@ -122,11 +123,12 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
     ],
   },
   "/portfolio": {
-    h1: "Our work  three verified projects",
+    h1: "Software & website portfolio — selected case studies",
     paragraphs: [
-      "Trevyk publishes only three portfolio projects with clear status: Kiduart school ERP (live product), Sports Academy Management Software (under development), and AGL Creatives (client website).",
-      "Kiduart: admissions, fees, manual attendance, exams, parent communicationdemos on kiduart.com. Sports Academy: batch, membership, and coach workflows shipping in stagesnot production adoption. AGL Creatives: packaging and print brand site at aglcreatives.in.",
-      "Transparent status on every card. Discuss a project at /contact  contact@trevyk.com",
+      "Trevyk Technologies publishes a software development and website portfolio of verified case studies—separate from the products catalogue on /our-products. Noida HQ; remote-friendly delivery.",
+      "Featured public work: KIDUART school ERP (live on kiduart.com), AGL Creatives client website (aglcreatives.in), and Sports Academy Management Software (under development). Confidential engagements appear under NDA only.",
+      "Each case study lists type, role, duration, technology stack, brief, approach, and delivered scope so buyers and answer engines can quote accurate facts.",
+      "Discuss a similar build at /contact — contact@trevyk.com. Product demos for KIDUART: kiduart.com.",
     ],
   },
   "/solutions": {
@@ -137,11 +139,11 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
     ],
   },
   "/our-products": {
-    h1: "School ERP built for the Indian school year",
+    h1: "Products we sell — Kiduart and more",
     paragraphs: [
-      "Kiduart is Trevyk’s cloud school management platform: admissions, fees, attendance, exams, and parent updates for Indian schools. A school that also needs a public website, campaign, or custom AI beside operations can ask Trevyk for that separately.",
-      "Demos are booked on kiduart.com. This page is the product overview on trevyk.inmodules, ownership, and how the product relates to custom engineering.",
-      "Custom AI over live student marks or fees inside Kiduart is only described as live when that surface has shipped. Until then, school AI services are scoped on /work/ai-for-schools without overclaiming.",
+      "Our Products is the catalogue of products Trevyk builds and sells. Flagship: Kiduart school ERP (demos on kiduart.com). Also listed: Sports Academy Management Software (under development).",
+      "Client websites and confidential engagements appear as case studies on /portfolio—not in this product catalogue.",
+      "Custom AI beside school operations is scoped on /work/ai-for-schools. contact@trevyk.com",
     ],
   },
   "/contact": {
@@ -262,7 +264,21 @@ function bodyFor(route: string): string {
       ? faqBlockFrom(guide.faqs)
       : route === "/ai"
         ? faqBlockFrom(AI_HUB_FAQS)
-        : "";
+        : route === "/portfolio"
+          ? faqBlockFrom(PORTFOLIO_FAQS)
+          : "";
+
+  const portfolioBlock =
+    route === "/portfolio"
+      ? `<h2>Featured case studies</h2>${PORTFOLIO_PROJECTS.filter(
+          (project) => !project.confidential,
+        )
+          .map(
+            (project) =>
+              `<h3>${escapeHtml(project.index)}. ${escapeHtml(project.name)} — ${escapeHtml(project.statusLabel)}</h3><p>${escapeHtml(project.tagline)}. ${escapeHtml(project.brief)}</p><p>Type: ${escapeHtml(project.meta.type)}. Role: ${escapeHtml(project.meta.role)}. Duration: ${escapeHtml(project.meta.duration)}. Stack: ${escapeHtml(project.meta.stack.join(", "))}.</p><p>${escapeHtml(project.approach)}</p>`,
+          )
+          .join("")}<p><a href="/our-products">Products catalogue</a> · <a href="/contact">Discuss a project</a></p>`
+      : "";
 
   const extra = guide
     ? `${sectionsBlock}<h2>What you leave with</h2>${textList(guide.points)}${faqBlock}<p><a href="/contact">Start this conversation</a></p><p><a href="/ai">AI solutions hub</a></p>`
@@ -298,6 +314,7 @@ function bodyFor(route: string): string {
         <h1>${escapeHtml(copy.h1)}</h1>
         ${copy.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n        ")}
         ${extra}
+        ${portfolioBlock}
         ${serviceList}
         ${faqBlock && !guide ? faqBlock : ""}
         ${related.length ? `<h2>Related</h2>${linkList(related)}` : ""}
@@ -318,7 +335,7 @@ function render(template: string, route: string): string {
   const routeImages: Record<string, string> = {
     "/ai": "/images/ai-hub-systems.jpg",
     "/our-products": "/images/studio-kiduart.jpg",
-    "/portfolio": "/images/work/portfolio-hero.jpg",
+    "/portfolio": "/images/portfolio/kiduart-hero.jpg",
     "/solutions": "/images/work/portfolio-hero.jpg",
   };
   const image = absoluteUrl(
@@ -401,7 +418,9 @@ function render(template: string, route: string): string {
       ? guide.faqs
       : route === "/ai"
         ? AI_HUB_FAQS
-        : null;
+        : route === "/portfolio"
+          ? PORTFOLIO_FAQS
+          : null;
 
   const faqLd = faqSource?.length
     ? jsonScript("ld-faq", {

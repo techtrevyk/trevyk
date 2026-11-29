@@ -3,7 +3,6 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   Box,
-  Globe,
   GraduationCap,
   Lock,
   Star,
@@ -12,10 +11,6 @@ import { Link } from "react-router-dom";
 import { soundEngine } from "../../utils/audioEngine";
 
 const KIDUART_LOGO = "/images/kiduart/kiduart.png";
-
-/** One third of the catalog grid width (matches row of three). */
-const CARD_WIDTH_LG =
-  "lg:w-[calc((min(100%,80rem)-3rem)/3)] lg:max-w-[calc((80rem-3rem)/3)]";
 
 function KiduartLogoMark() {
   const [failed, setFailed] = useState(false);
@@ -40,12 +35,7 @@ function KiduartLogoMark() {
 
 const TAGS = {
   kiduart: ["Admissions", "Attendance", "Fees", "Exams", "Communication"],
-  customSoftware: ["Web Applications", "Internal Tools", "Business Workflows"],
-  aglCreatives: [
-    "Design • Print • Pack",
-    "Product catalogue",
-    "Quote & contact flows",
-  ],
+  sportsAcademy: ["Batches", "Memberships", "Schedules", "Coach views"],
 } as const;
 
 function TagPill({ children }: { children: ReactNode }) {
@@ -438,9 +428,9 @@ export function OurProductsCatalogSection() {
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-[#C4B4D8] sm:text-[17px]">
-            We build focused products and solutions for schools, businesses and
-            organisations designed to solve real-world problems and add
-            long-term value.
+            Products we build and sell—starting with KIDUART for schools, plus a
+            sports-academy product in development. Client case studies and
+            confidential work live on the portfolio.
           </p>
           <p className="mt-3">
             <Link
@@ -448,21 +438,21 @@ export function OurProductsCatalogSection() {
               onClick={() => soundEngine.playClick("soft")}
               className="font-heading text-sm font-semibold text-[#E8A9C2] underline-offset-4 transition hover:text-[#F8F6FB] hover:underline"
             >
-              See our work portfolio →
+              Open portfolio case studies →
             </Link>
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 lg:mx-auto lg:max-w-4xl lg:grid-cols-2 lg:gap-6">
           <ProductCard
             featured
             featuredPinkWash
             title="KIDUART"
-            subtitle="School ERP"
+            subtitle="School ERP · Live"
             icon={<KiduartLogoMark />}
-            description="A complete school management platform to streamline admissions, fees, attendance, exams, communication and more  all in one place."
+            description="Cloud school management for Indian schools—admissions, fees, attendance, exams, parent updates, and more. Demos on kiduart.com."
             tags={TAGS.kiduart}
-            visualSrc="/images/our-products/kiduart-card-visual.jpg"
+            visualSrc="/images/portfolio/kiduart-frame.jpg"
             cta={{
               label: "Explore KIDUART",
               href: "https://kiduart.com",
@@ -474,50 +464,13 @@ export function OurProductsCatalogSection() {
           <ProductCard
             cardBadge="Under development"
             icon={<Box className="h-5 w-5" strokeWidth={1.65} aria-hidden />}
-            title="Custom Software Development"
-            description="Tailored software solutions built around your unique workflows and business needs. From internal tools to complex web applications."
-            tags={TAGS.customSoftware}
-            visualSrc="/images/our-products/card-custom-software.jpg"
-            cta={{ label: "View product", href: "/work/web-applications" }}
+            title="Sports Academy Management"
+            subtitle="Product in build"
+            description="Batches, memberships, schedules, and coach workflows for sports academies—shipping in stages. Not yet a live academy roll-out."
+            tags={TAGS.sportsAcademy}
+            visualSrc="/images/portfolio/sports-academy-hero.jpg"
+            cta={{ label: "Ask about this product", href: "/contact" }}
           />
-
-          <ProductCard
-            featured
-            featuredLabel="Client project"
-            icon={<Globe className="h-5 w-5" strokeWidth={1.65} aria-hidden />}
-            title="AGL Creatives"
-            subtitle="Web development · Client site"
-            description="A packaging and print brand site for design, commercial printing, and fulfilment  product formats, capabilities, quotes, and contact in one clear journey."
-            tags={TAGS.aglCreatives}
-            visualSrc="/images/our-products/card-web-development.jpg"
-            cta={{
-              label: "Explore AGL Creatives",
-              href: "https://www.aglcreatives.in/",
-              external: true,
-              primary: true,
-            }}
-          />
-        </div>
-
-        <div className="mt-5 flex flex-col gap-5 lg:mt-6 lg:flex-row lg:justify-center lg:gap-6">
-          <div className={`w-full ${CARD_WIDTH_LG}`}>
-            <ProductCard
-              confidential
-              icon={<Lock className="h-5 w-5" strokeWidth={1.65} aria-hidden />}
-              title="Confidential Project"
-              visualSrc="/images/our-products/confidential-card-visual-1.jpg"
-              cta={{ label: "View project", href: "/contact" }}
-            />
-          </div>
-          <div className={`w-full ${CARD_WIDTH_LG}`}>
-            <ProductCard
-              confidential
-              icon={<Lock className="h-5 w-5" strokeWidth={1.65} aria-hidden />}
-              title="Confidential Project"
-              visualSrc="/images/our-products/confidential-card-visual-2.jpg"
-              cta={{ label: "View project", href: "/contact" }}
-            />
-          </div>
         </div>
       </div>
     </section>

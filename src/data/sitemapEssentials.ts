@@ -40,9 +40,9 @@ export const SITEMAP_ESSENTIALS: SitemapEssentialPage[] = [
   },
   {
     path: "/portfolio",
-    label: "Our work",
+    label: "Portfolio",
     description:
-      "Three verified projects with clear live / in-build / client status.",
+      "Case studies with stack, scope, and status—separate from Products.",
     icon: Briefcase,
   },
   {

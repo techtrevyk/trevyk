@@ -11,7 +11,7 @@ import { soundEngine } from "../../utils/audioEngine";
 
 const HIGHLIGHTS = [
   { icon: Lightbulb, line1: "Problem-focused", line2: "Products" },
-  { icon: Users, line1: "For Schools,", line2: "Businesses & More" },
+  { icon: Users, line1: "Sellable", line2: "products" },
   { icon: Settings2, line1: "Practical and", line2: "Scalable" },
   { icon: BarChart3, line1: "Built for Real", line2: "Impact" },
 ] as const;
@@ -66,9 +66,8 @@ export function OurProductsHeroSection() {
           </h1>
 
           <p className="mt-5 text-base leading-relaxed text-[#E7E1F0] sm:text-[17px]">
-            We build focused products and solutions for schools, businesses and
-            organisations designed to solve real-world problems and create
-            long-term value.
+            Products we own and sell—KIDUART for schools, and a sports-academy
+            product in build. Client case studies live on the portfolio.
           </p>
 
           <ul className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">

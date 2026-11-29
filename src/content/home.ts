@@ -38,7 +38,7 @@ export const hero = {
   description:
     "From the first page people land on, to systems behind enquiries and day-to-day workincluding practical AI when it helps.",
   primaryCta: { label: "Discuss your project", href: "/contact" },
-  secondaryCta: { label: "Explore our work", href: "/portfolio" },
+  secondaryCta: { label: "View portfolio", href: "/portfolio" },
   tertiaryCta: { label: "Kiduart product", href: "/our-products" },
   meta: [
     { label: "Focus", value: "Your business" },
@@ -237,7 +237,7 @@ export const footer = {
     body: "We build custom websites, web applications, and AI-powered software that help businesses grow. From strategy to launch and beyond, we turn your ideas into reliable digital products.",
     flagshipLink: { label: "Kiduart School ERP", href: "/our-products" },
     flagshipTail: "for Indian schools.",
-    workCta: { label: "Our Work", href: "/portfolio" },
+    workCta: { label: "Portfolio", href: "/portfolio" },
     kiduartCta: { label: "kiduart.com", href: "https://kiduart.com" },
   },
   offerings: {
