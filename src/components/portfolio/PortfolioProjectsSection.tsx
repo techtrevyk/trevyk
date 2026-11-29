@@ -207,14 +207,18 @@ function CaseStudy({
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-0 lg:grid-cols-12">
-        <div
-          className={`relative min-h-[min(58vh,520px)] overflow-hidden lg:col-span-6 ${
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
+        <motion.div
+          className={`relative flex items-center justify-center lg:col-span-5 ${
             flip ? "lg:order-2" : "lg:order-1"
           }`}
+          initial={reduceMotion ? false : { opacity: 0, x: flip ? 28 : -28 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
           {project.confidential ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#120a14]">
+            <div className="flex aspect-[4/3] w-full max-w-md flex-col items-center justify-center gap-4 rounded-3xl border border-[#B9A6D1]/25 bg-[#120a14]">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#B9A6D1]/35 bg-[#1E1024] text-[#E8A9C2]">
                 <Lock className="h-7 w-7" aria-hidden />
               </div>
@@ -223,26 +227,41 @@ function CaseStudy({
               </p>
             </div>
           ) : (
-            <motion.img
-              src={project.visualSrc}
-              alt={project.visualAlt}
-              className={`absolute inset-0 h-full w-full ${
-                project.id === "agl-creatives"
-                  ? "object-contain bg-[#0f0c1c] p-10 sm:p-14"
-                  : "object-cover"
-              }`}
-              loading="lazy"
-              whileHover={reduceMotion ? undefined : { scale: 1.04 }}
-              transition={{ duration: 0.8 }}
-            />
+            <div className="relative w-full max-w-md">
+              <div
+                className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[#6B4A87]/28 blur-3xl"
+                aria-hidden
+              />
+              <motion.div
+                className="relative overflow-hidden rounded-2xl border border-[#B9A6D1]/28 bg-[#1E1024]/80 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:p-4"
+                whileHover={
+                  reduceMotion ? undefined : { y: -6, scale: 1.015 }
+                }
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <img
+                  src={project.visualSrc}
+                  alt={project.visualAlt}
+                  className={`mx-auto h-auto w-full rounded-xl ${
+                    project.id === "agl-creatives"
+                      ? "max-h-[280px] object-contain bg-[#0f0c1c] p-6 sm:max-h-[320px]"
+                      : "max-h-[320px] object-contain object-center sm:max-h-[360px]"
+                  }`}
+                  loading="lazy"
+                />
+              </motion.div>
+            </div>
           )}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-black/20" />
-        </div>
+        </motion.div>
 
-        <div
-          className={`flex flex-col justify-center px-4 py-10 sm:px-6 sm:py-14 lg:col-span-6 lg:px-10 lg:py-16 ${
+        <motion.div
+          className={`flex flex-col justify-center lg:col-span-7 ${
             flip ? "lg:order-1" : "lg:order-2"
           }`}
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           <h3 className="font-heading text-3xl font-bold tracking-tight text-[#F8F6FB] sm:text-4xl">
             {project.name}
@@ -259,10 +278,14 @@ function CaseStudy({
                 ["Role", project.meta.role],
                 ["Duration", project.meta.duration],
               ] as const
-            ).map(([label, value]) => (
-              <div
+            ).map(([label, value], i) => (
+              <motion.div
                 key={label}
                 className="rounded-xl border border-[#B9A6D1]/18 bg-[#1E1024]/55 px-3.5 py-3"
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.12 + i * 0.06, duration: 0.4 }}
               >
                 <dt className="font-mono-accent text-[10px] uppercase tracking-[0.16em] text-[#B9A6D1]">
                   {label}
@@ -270,7 +293,7 @@ function CaseStudy({
                 <dd className="mt-1.5 font-heading text-sm font-semibold leading-snug text-[#F8F6FB]">
                   {value}
                 </dd>
-              </div>
+              </motion.div>
             ))}
           </dl>
 
@@ -356,18 +379,21 @@ function CaseStudy({
               </a>
             ) : null}
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {project.gallery?.length ? (
         <div className="border-t border-[#B9A6D1]/10 px-4 py-10 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-3">
-            {project.gallery.map((shot) => (
+            {project.gallery.map((shot, i) => (
               <motion.figure
                 key={shot.src}
-                className="overflow-hidden rounded-2xl border border-[#B9A6D1]/20"
-                whileHover={reduceMotion ? undefined : { y: -4 }}
-                transition={{ duration: 0.35 }}
+                className="overflow-hidden rounded-2xl border border-[#B9A6D1]/20 bg-[#1E1024]/50"
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: i * 0.08, duration: 0.45 }}
+                whileHover={reduceMotion ? undefined : { y: -6, scale: 1.02 }}
               >
                 <img
                   src={shot.src}

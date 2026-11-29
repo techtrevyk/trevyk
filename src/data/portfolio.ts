@@ -219,9 +219,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Enquiries",
     ],
     visualSrc: "/images/portfolio/sports-academy-hero.jpg",
-    visualAlt: "Sports academy product direction preview",
+    visualAlt:
+      "Sports academy management app on tablet and phone — product-direction visual",
     visualNote:
-      "Product-direction preview—not a live academy screenshot. Under development.",
+      "Product-direction visual (batches, schedule, memberships)—not a live academy rollout screenshot. Under development.",
     primaryCta: {
       label: "Ask about this build",
       href: "/contact",
