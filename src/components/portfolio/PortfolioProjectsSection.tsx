@@ -186,11 +186,7 @@ function PortfolioIndex() {
                   <motion.img
                     src={project.visualSrc}
                     alt=""
-                    className={`aspect-[16/10] w-full ${
-                      project.id === "agl-creatives"
-                        ? "object-contain bg-[#0f0c1c] p-1.5"
-                        : "object-cover"
-                    }`}
+                    className="aspect-[16/10] w-full object-cover"
                     loading="lazy"
                     whileHover={
                       reduceMotion ? undefined : { scale: 1.12 }
@@ -317,11 +313,7 @@ function CaseStudyVisual({
               <img
                 src={project.visualSrc}
                 alt={project.visualAlt}
-                className={`mx-auto h-auto w-full rounded-xl ${
-                  project.id === "agl-creatives"
-                    ? "max-h-[280px] object-contain bg-[#0f0c1c] p-6 sm:max-h-[320px]"
-                    : "max-h-[320px] object-contain object-center sm:max-h-[360px]"
-                }`}
+                className="mx-auto h-auto max-h-[320px] w-full rounded-xl object-cover object-center sm:max-h-[360px]"
                 loading="lazy"
               />
             </motion.div>

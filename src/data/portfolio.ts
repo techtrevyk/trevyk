@@ -174,8 +174,23 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Quote & contact",
       "Mobile-first layout",
     ],
-    visualSrc: "/images/portfolio/agl-hero.png",
-    visualAlt: "AGL Creatives brand mark from aglcreatives.in",
+    visualSrc: "/images/portfolio/agl-gallery-site.jpg",
+    visualAlt:
+      "AGL Creatives packaging website on laptop — custom boxes and print formats",
+    gallery: [
+      {
+        src: "/images/portfolio/agl-hero.jpg",
+        alt: "Live AGL Creatives homepage — Shelf presence, made tangible",
+      },
+      {
+        src: "/images/portfolio/agl-gallery-boxes.jpg",
+        alt: "Premium custom packaging boxes — packaging category AGL serves",
+      },
+      {
+        src: "/images/portfolio/agl-gallery-print.jpg",
+        alt: "Commercial print production — offset and finishing context",
+      },
+    ],
     liveUrl: "https://www.aglcreatives.in/",
     primaryCta: {
       label: "Visit AGL Creatives",
@@ -222,7 +237,21 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     visualAlt:
       "Sports academy management app on tablet and phone — product-direction visual",
     visualNote:
-      "Product-direction visual (batches, schedule, memberships)—not a live academy rollout screenshot. Under development.",
+      "Product-direction visuals (batches, schedule, memberships)—not a live academy rollout screenshot. Under development.",
+    gallery: [
+      {
+        src: "/images/portfolio/sports-gallery-attendance.jpg",
+        alt: "Coach attendance check-in screen — product direction",
+      },
+      {
+        src: "/images/portfolio/sports-gallery-schedule.jpg",
+        alt: "Weekly batch schedule calendar — product direction",
+      },
+      {
+        src: "/images/portfolio/sports-gallery-membership.jpg",
+        alt: "Membership plans on mobile — product direction",
+      },
+    ],
     primaryCta: {
       label: "Ask about this build",
       href: "/contact",
