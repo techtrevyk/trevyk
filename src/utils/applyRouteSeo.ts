@@ -19,6 +19,7 @@ import { SERVICES_DATA } from "../data/services";
 import { getGuide } from "../data/guides";
 import { AI_HUB_FAQS } from "../data/aiHub";
 import { PORTFOLIO_FAQS } from "../data/portfolio";
+import { CONTACT_OFFER_FAQS, GROWTH_AUDIT } from "../data/offers";
 
 function upsertMeta(
   selector: string,
@@ -327,7 +328,34 @@ export function applyRouteSeo(pathname: string) {
       "@type": "FAQPage",
       mainEntity: faqPageMainEntity(PORTFOLIO_FAQS),
     });
+  } else if (path === "/contact") {
+    upsertJsonLd("ld-faq", {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqPageMainEntity(CONTACT_OFFER_FAQS),
+    });
   } else {
     document.getElementById("ld-faq")?.remove();
+  }
+
+  if (path === "/contact") {
+    upsertJsonLd("ld-growth-offer", {
+      "@context": "https://schema.org",
+      "@type": "Offer",
+      name: GROWTH_AUDIT.title,
+      description: GROWTH_AUDIT.lead,
+      url: absoluteUrl(GROWTH_AUDIT.href),
+      price: 0,
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      category: "Business consultation",
+      offeredBy: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+      },
+    });
+  } else {
+    document.getElementById("ld-growth-offer")?.remove();
   }
 }

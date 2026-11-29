@@ -254,10 +254,13 @@ We do **not** sell “GEO packages” that promise AI Overview citations.
 - Portfolio motion pass: hero 3D pointer parallax + word blur reveal + CTA shimmer; index slide/hover zoom; case-study clip-path + scroll parallax + staggered chips/delivered.
 - Sitemap compatibility pass: removed XSLT stylesheet reference from `sitemap.xml` so future Chrome changes do not show warnings; crawler behavior unchanged.
 - Portfolio visuals: AGL logo replaced with site/packaging imagery + 3-image gallery; Sports Academy + AGL galleries added (Kiduart-style).
+- Offer R&D locked → `docs/growth/OFFER-LEAD-STRATEGY.md`: primary **Free Business Automation & Growth Audit**; page overlays; no day-of-week rotation; soft bottom-sheet + inline CTA; GA4 offer events.
+- Weeks 1–2 offer UI shipped: nav/home CTAs, `OfferCapture`, `OfferStrip`, contact chips + consent + `?offer=`, GA4 `offer_*` + lead `offer`, contact FAQ/Offer JSON-LD, prerender + llms audit copy.
 
 ## Next actions (agent do these in order)
 
-1. **You:** Deploy Phases A–E + portfolio redesign.
-2. **You:** GA4 Realtime QA (WhatsApp + test contact + optional mailto); mark `generate_lead` Key event see `docs/growth/PHASE-4-CONVERSION-QA.md`.
-3. **You:** Optional Sports Academy screens; AGL permission reconfirm.
-4. GBP only when a permanent address exists.
+1. **You:** Deploy (portfolio + offers + sitemap XSLT fix).
+2. **You:** GA4 Realtime QA — WhatsApp, contact form, soft capture CTA → `generate_lead` / `offer_*`; mark `generate_lead` Key event.
+3. **Agent (weeks 3–4):** AI demo + SEO audit page overlays.
+4. **You:** Optional Sports Academy screens; AGL permission reconfirm.
+5. GBP only when a permanent address exists.

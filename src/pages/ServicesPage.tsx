@@ -4,6 +4,7 @@ import { WhatWeDoHeroSection } from "../components/what-we-do/WhatWeDoHeroSectio
 import { OurServicesSection } from "../components/what-we-do/OurServicesSection";
 import { WhoWeWorkWithSection } from "../components/what-we-do/WhoWeWorkWithSection";
 import { HowWeCanHelpSection } from "../components/what-we-do/HowWeCanHelpSection";
+import { OfferStrip } from "../components/offers/OfferStrip";
 
 /**
  * Previous catalogue UI (filters, ServiceCard3D, constellation, etc.) is preserved in
@@ -25,6 +26,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = () => {
       <OurServicesSection />
       <WhoWeWorkWithSection />
       <HowWeCanHelpSection />
+      <OfferStrip surface="what_we_do_inline" />
     </div>
   );
 };

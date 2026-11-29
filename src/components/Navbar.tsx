@@ -19,12 +19,13 @@ import {
   Briefcase,
   LayoutGrid,
 } from "lucide-react";
-import { MagneticButton } from "./MagneticButton";
 import { TrevykLogo } from "./TrevykLogo";
 import { SiteSettings } from "../types";
+import { GROWTH_AUDIT } from "../data/offers";
 import { soundEngine } from "../utils/audioEngine";
 import { beginRouteTransition } from "../utils/routeTransitionOverlay";
 import { prefetchRoute } from "../utils/routePrefetch";
+import { trackOfferCtaClick } from "../utils/analytics";
 
 interface NavbarProps {
   settings: SiteSettings;
@@ -233,24 +234,22 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Motion (eye) toggle  removed from header; prefers-reduced-motion still respected via OS setting in App */}
 
-            {/* Architecture Modal CTA */}
-            <MagneticButton
-              id="nav-consult-btn"
-              variant="primary"
+            <NavLink
+              id="nav-audit-cta"
+              to={GROWTH_AUDIT.href}
               onClick={() => {
+                beginRouteTransition();
                 soundEngine.playClick("hero");
-                onOpenArchitectureModal();
+                trackOfferCtaClick(GROWTH_AUDIT.id, "navbar");
+                if (mobileMenuOpen) setMobileMenuOpen(false);
               }}
-              className="!py-2 !px-2.5 xl:!px-3.5 !text-xs whitespace-nowrap"
-              cursorLabel="INSPECT"
-              reducedMotion={settings.reducedMotion}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] px-3 py-2 font-heading text-xs font-semibold text-[#1E1024] shadow-[0_6px_18px_rgba(232,169,194,0.28)] transition hover:brightness-105 xl:px-3.5"
+              data-cursor-label="AUDIT"
             >
-              <Layers className="w-3.5 h-3.5 xl:mr-1 text-white" aria-hidden />
-              <span className="sr-only">Inspect Core</span>
-              <span className="hidden xl:inline" aria-hidden>
-                Inspect Core
-              </span>
-            </MagneticButton>
+              <Mail className="h-3.5 w-3.5" aria-hidden />
+              <span className="hidden sm:inline">{GROWTH_AUDIT.ctaLabel}</span>
+              <span className="sm:hidden">Free audit</span>
+            </NavLink>
           </div>
 
           {/* Mobile / Tablet Header Controls (< 1024px) */}
@@ -415,17 +414,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                 </div>
 
-                <button
+                <NavLink
+                  to={GROWTH_AUDIT.href}
                   onClick={() => {
+                    beginRouteTransition();
                     soundEngine.playClick("hero");
+                    trackOfferCtaClick(GROWTH_AUDIT.id, "navbar_mobile");
                     setMobileMenuOpen(false);
-                    onOpenArchitectureModal();
                   }}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#6B4A87] via-[#8558A5] to-[#E8A9C2] text-[#F8F6FB] font-heading font-semibold text-sm flex items-center justify-center space-x-2 shadow-[0_10px_25px_rgba(107,74,135,0.4)] active:scale-[0.99] transition-transform"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] py-3.5 font-heading text-sm font-semibold text-[#1E1024] shadow-[0_10px_25px_rgba(232,169,194,0.35)] transition active:scale-[0.99]"
                 >
-                  <Cpu className="w-4 h-4 text-[#F8F6FB]" />
-                  <span>Inspect System Architecture</span>
-                </button>
+                  <Mail className="h-4 w-4" aria-hidden />
+                  <span>{GROWTH_AUDIT.ctaLabel}</span>
+                </NavLink>
               </div>
             </motion.div>
           </div>

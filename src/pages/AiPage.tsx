@@ -4,6 +4,7 @@ import { AiDiscussProjectSection } from "../components/ai/AiDiscussProjectSectio
 import { AiHeroSection } from "../components/ai/AiHeroSection";
 import { AiUseCasesSection } from "../components/ai/AiUseCasesSection";
 import { AiWhatWeBuildSection } from "../components/ai/AiWhatWeBuildSection";
+import { OfferStrip } from "../components/offers/OfferStrip";
 
 export const AiPage: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ export const AiPage: React.FC = () => {
       <AiWhatWeBuildSection />
       <AiUseCasesSection />
       <AiApproachSection />
+      <OfferStrip surface="ai_inline" />
       <AiDiscussProjectSection />
     </div>
   );

@@ -12,6 +12,10 @@
 | WhatsApp floating button            | `generate_lead` + outbound `click` | `method=whatsapp`, `lane=whatsapp_floating` |
 | Contact WhatsApp card / success CTA | `generate_lead` + outbound `click` | `method=whatsapp`, `lane=contact_*`         |
 | Contact mailto links                | `generate_lead`                    | `method=email`, `lane=contact_*`            |
+| Offer soft capture shown            | `offer_impression`                 | `offer=growth_audit`, `surface=*`           |
+| Offer dismissed                     | `offer_dismiss`                    | `offer`, `surface`                          |
+| Book free audit CTA                 | `offer_cta_click`                  | `offer`, `surface` (nav / strip / capture)  |
+| Contact form (audit)                | `generate_lead`                    | `method=contact_form`, `offer=growth_audit` |
 
 `trackEvent` now calls `initAnalytics()` so leads fire even if page_view ran late.
 

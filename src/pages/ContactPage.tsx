@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Building2,
   Check,
@@ -24,7 +24,18 @@ import {
   trackWhatsAppLead,
 } from "../utils/analytics";
 import { buildWhatsAppChatUrl } from "../utils/whatsappChat";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  CONTACT_OFFER_FAQS,
+  GROWTH_AUDIT,
+  OFFER_INTENT_CHIPS,
+  parseOfferId,
+  type OfferId,
+  type OfferIntent,
+} from "../data/offers";
+import { markOfferConverted } from "../components/offers/OfferCapture";
+import { OfferStrip } from "../components/offers/OfferStrip";
+import { WorkGuideFaqSection } from "../components/work/WorkGuideFaqSection";
 
 interface ContactPageProps {
   settings: SiteSettings;
@@ -61,7 +72,14 @@ function needToApiType(need: ContactNeed): "services" | "kiduart" {
 }
 
 export const ContactPage: React.FC<ContactPageProps> = () => {
+  const [searchParams] = useSearchParams();
+  const offerFromUrl = parseOfferId(searchParams.get("offer"));
+  const intentParam = searchParams.get("intent") as OfferIntent | null;
+
   const [need, setNeed] = useState<ContactNeed>("custom-web");
+  const [intent, setIntent] = useState<OfferIntent | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [activeOffer, setActiveOffer] = useState<OfferId | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -74,20 +92,41 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
     scope: "",
   });
 
+  useEffect(() => {
+    if (offerFromUrl) setActiveOffer(offerFromUrl);
+    if (intentParam && OFFER_INTENT_CHIPS.some((c) => c.id === intentParam)) {
+      setIntent(intentParam);
+      const chip = OFFER_INTENT_CHIPS.find((c) => c.id === intentParam);
+      if (chip) setNeed(chip.need);
+    }
+  }, [offerFromUrl, intentParam]);
+
   const formType = needToApiType(need);
   const leadLane = need === "kiduart" ? "kiduart" : need;
+  const bookingAudit = activeOffer === "growth_audit";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!consent) {
+      setSubmitError("Please confirm we may contact you about this enquiry.");
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError(null);
     soundEngine.playClick("hero");
 
     const needLabel =
       NEED_SELECT_OPTIONS.find((o) => o.value === need)?.label ?? need;
+    const intentLabel = intent
+      ? (OFFER_INTENT_CHIPS.find((c) => c.id === intent)?.label ?? intent)
+      : null;
     const locationLine = formData.location.trim()
       ? `Location / timezone: ${formData.location.trim()}\n`
       : "";
+    const offerLine = bookingAudit
+      ? `Offer: ${GROWTH_AUDIT.title}\n`
+      : "";
+    const intentLine = intentLabel ? `Intent chip: ${intentLabel}\n` : "";
 
     try {
       const res = await fetch("/api/contact", {
@@ -99,7 +138,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           email: formData.email,
           organization: formData.organization,
           phone: formData.phone,
-          scope: `[${needLabel}]\n${locationLine}${formData.scope}`,
+          scope: `[${needLabel}]\n${offerLine}${intentLine}${locationLine}${formData.scope}`,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -108,7 +147,11 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           data.error || "Could not send your message. Please try again.",
         );
       }
-      trackContactSubmit(leadLane);
+      trackContactSubmit(
+        leadLane,
+        bookingAudit ? "growth_audit" : undefined,
+      );
+      if (bookingAudit) markOfferConverted();
       setSubmitted(true);
     } catch (err: unknown) {
       setSubmitError(
@@ -148,23 +191,34 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 className="h-2 w-2 shrink-0 rounded-full bg-[#E8A9C2] shadow-[0_0_10px_rgba(232,169,194,0.85)]"
                 aria-hidden
               />
-              Contact us
+              {bookingAudit ? GROWTH_AUDIT.eyebrow : "Contact us"}
             </div>
 
             <h1
               id="contact-hero-heading"
               className="mt-5 font-heading text-[clamp(1.85rem,4.2vw,2.85rem)] font-bold leading-[1.1] tracking-tight text-[#F8F6FB]"
             >
-              Tell us where growth is stuck.{" "}
-              <span className="bg-gradient-to-r from-[#F8F6FB] via-[#D4C4DC] to-[#E8A9C2] bg-clip-text text-transparent">
-                We&apos;ll map the next step.
-              </span>
+              {bookingAudit ? (
+                <>
+                  Book your free Growth Audit.{" "}
+                  <span className="bg-gradient-to-r from-[#F8F6FB] via-[#D4C4DC] to-[#E8A9C2] bg-clip-text text-transparent">
+                    30 minutes. Clear next steps.
+                  </span>
+                </>
+              ) : (
+                <>
+                  Tell us where growth is stuck.{" "}
+                  <span className="bg-gradient-to-r from-[#F8F6FB] via-[#D4C4DC] to-[#E8A9C2] bg-clip-text text-transparent">
+                    We&apos;ll map the next step.
+                  </span>
+                </>
+              )}
             </h1>
 
             <p className="mt-5 max-w-md text-base leading-relaxed text-[#E7E1F0] sm:text-[17px]">
-              Business type, city or timezone, and what you want more of
-              enquiries, clarity, or systems that keep up. We reply within one
-              business daywith a practical next-step plan.
+              {bookingAudit
+                ? GROWTH_AUDIT.lead
+                : "Business type, city or timezone, and what you want more of—enquiries, clarity, or systems that keep up. We reply within one business day with a practical next-step plan."}
             </p>
 
             <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
@@ -296,7 +350,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                   />
                   <div>
                     <label className="mb-1.5 block font-mono-accent text-[11px] uppercase tracking-wide text-[#B9A6D1]">
-                      Phone (optional)
+                      WhatsApp number (preferred)
                     </label>
                     <div className="flex overflow-hidden rounded-xl border border-[#B9A6D1]/35 bg-[#2A1830]/90 focus-within:border-[#E8A9C2]">
                       <span className="flex items-center border-r border-[#B9A6D1]/25 px-3 font-mono-accent text-xs text-[#E8A9C2]">
@@ -317,12 +371,41 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                     </div>
                   </div>
 
+                  <div>
+                    <p className="mb-2 font-mono-accent text-[11px] uppercase tracking-wide text-[#B9A6D1]">
+                      What should we help with first?
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {OFFER_INTENT_CHIPS.map((chip) => {
+                        const active = intent === chip.id;
+                        return (
+                          <button
+                            key={chip.id}
+                            type="button"
+                            onClick={() => {
+                              soundEngine.playClick("soft");
+                              setIntent(chip.id);
+                              setNeed(chip.need);
+                            }}
+                            className={`rounded-full border px-3 py-2 font-heading text-xs font-semibold transition ${
+                              active
+                                ? "border-[#E8A9C2]/55 bg-[#E8A9C2]/15 text-[#F8F6FB]"
+                                : "border-[#B9A6D1]/28 bg-[#2A1830]/70 text-[#B9A6D1] hover:border-[#E8A9C2]/40 hover:text-[#E8A9C2]"
+                            }`}
+                          >
+                            {chip.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <PlumSelect
-                    label="What do you need help with?"
+                    label="Need detail (optional refine)"
                     required
                     value={need}
                     options={NEED_SELECT_OPTIONS}
-                    onChange={setNeed}
+                    onChange={(value) => setNeed(value as ContactNeed)}
                   />
 
                   <Field
@@ -368,13 +451,32 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                     </p>
                   </div>
 
+                  <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#C4B4D8]">
+                    <input
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#B9A6D1]/50 bg-[#2A1830] text-[#E8A9C2] focus:ring-[#E8A9C2]/40"
+                      required
+                    />
+                    <span>
+                      I agree Trevyk may contact me about this enquiry on email
+                      or WhatsApp. See our approach to privacy on this form—
+                      we use details only to reply.
+                    </span>
+                  </label>
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] py-3.5 font-heading text-sm font-semibold text-[#1E1024] shadow-[0_10px_28px_rgba(232,169,194,0.28)] transition hover:brightness-105 disabled:opacity-50"
                   >
                     <Send className="h-4 w-4" aria-hidden />
-                    {isSubmitting ? "Sending…" : "Send message"}
+                    {isSubmitting
+                      ? "Sending…"
+                      : bookingAudit
+                        ? GROWTH_AUDIT.ctaLabel
+                        : "Send message"}
                   </button>
                   <p className="text-center text-[11px] leading-relaxed text-[#B9A6D1]/90">
                     We use this only to reply about your enquiry. Prefer email?{" "}
@@ -397,6 +499,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           </div>
         </div>
       </section>
+
+      <OfferStrip surface="contact_inline" />
+      <WorkGuideFaqSection faqs={[...CONTACT_OFFER_FAQS]} />
     </div>
   );
 };

@@ -15,6 +15,7 @@ import { Navbar } from "./components/Navbar";
 import { SiteFooter } from "./components/plum/layout/SiteFooter";
 import { BrandGradientBar } from "./components/BrandGradientBar";
 import { WhatsAppFloatingButton } from "./components/WhatsAppFloatingButton";
+import { OfferCapture } from "./components/offers/OfferCapture";
 import { SEOManager } from "./components/SEOManager";
 import { Analytics } from "./components/Analytics";
 import { AppRoutes } from "./components/AppRoutes";
@@ -341,6 +342,9 @@ function MainAppContent() {
       ) : null}
 
       {(pathname !== "/" || homeChromeReady) && <WhatsAppFloatingButton />}
+      {(pathname !== "/" || homeChromeReady) && !overlayVisible ? (
+        <OfferCapture />
+      ) : null}
 
       {chatWidgetReady ? (
         <Suspense fallback={null}>

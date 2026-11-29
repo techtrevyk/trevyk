@@ -37,7 +37,10 @@ export const hero = {
   lead: "Software, websites, AI, and digital growthtailored to how you operate.",
   description:
     "From the first page people land on, to systems behind enquiries and day-to-day workincluding practical AI when it helps.",
-  primaryCta: { label: "Discuss your project", href: "/contact" },
+  primaryCta: {
+    label: "Book free audit",
+    href: "/contact?offer=growth_audit",
+  },
   secondaryCta: { label: "View portfolio", href: "/portfolio" },
   tertiaryCta: { label: "Kiduart product", href: "/our-products" },
   meta: [
@@ -124,7 +127,7 @@ export const workSection = {
   title: "What we deliver.",
   subtitle:
     "One flagship product we build and operate  Kiduart School ERP  plus websites, apps, design, and growth services scoped to your budget.",
-  cta: { label: "Book consultation →", href: "/contact" },
+  cta: { label: "Book free audit →", href: "/contact?offer=growth_audit" },
   cards: [
     {
       title: "Kiduart School ERP",

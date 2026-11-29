@@ -8,6 +8,7 @@ import { ProcessTeaser } from "../components/home/ProcessTeaser";
 import { AboutTeaser } from "../components/home/AboutTeaser";
 import { GrowthOffer } from "../components/home/GrowthOffer";
 import { HomeMidBand } from "../components/home/HomeMidBand";
+import { OfferStrip } from "../components/offers/OfferStrip";
 
 interface HomePageProps {
   settings: SiteSettings;
@@ -42,6 +43,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <KiduartTeaser settings={settings} />
         <AboutTeaser settings={settings} />
         <ProcessTeaser settings={settings} />
+        <OfferStrip surface="home_inline" />
       </HomeMidBand>
     </div>
   );

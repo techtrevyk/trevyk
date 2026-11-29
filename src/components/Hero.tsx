@@ -149,12 +149,12 @@ export const Hero: React.FC<HeroProps> = ({
                 variant="primary"
                 onClick={() => {
                   soundEngine.playClick("hero");
-                  navigate("/contact");
+                  navigate("/contact?offer=growth_audit");
                 }}
-                cursorLabel="ENGAGE"
+                cursorLabel="AUDIT"
                 reducedMotion={settings.reducedMotion}
               >
-                <span>Discuss your project</span>
+                <span>Book free audit</span>
                 <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" />
               </MagneticButton>
 

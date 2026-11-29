@@ -13,10 +13,10 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/": {
     title: "Technology Built Around Your Business | Trevyk",
     description:
-      "Trevyk builds software, websites, AI, and digital growth around how your business worksso you can operate and grow with clarity. Remote-ready. HQ Noida.",
+      "Trevyk builds software, websites, AI, and digital growth around how your business works. Book a free Business Automation & Growth Audit. Remote-ready. HQ Noida.",
     crumb: "Home",
     keywords:
-      "custom software development, AI agents RAG GenAI, digital growth, business websites SEO, remote software team, Trevyk Technologies",
+      "free business growth audit, custom software development, AI agents RAG GenAI, digital growth, business websites SEO, remote software team, Trevyk Technologies",
   },
   "/what-we-do": {
     title: "End-to-End Business Growth Solutions | Trevyk",
@@ -83,12 +83,13 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       "Who we are Trevyk, business growth partner, Turning Vision Into Progress, Kiduart",
   },
   "/contact": {
-    title: "Contact Trevyk  Let's Grow Your Business",
+    title:
+      "Book Free Growth Audit | Contact Trevyk Technologies",
     description:
-      "Tell us your business, city or timezone, and where growth is stuck. Website, SEO, software, or AIwe reply within one business day.",
+      "Book a free Business Automation & Growth Audit—30 minutes, 3 automation ideas, 3 lead-leak spots, written roadmap in 48 hours. Or enquire about websites, SEO, software, or AI. Reply within one business day.",
     crumb: "Contact",
     keywords:
-      "contact Trevyk, business growth enquiry, AI for business, Kiduart demo",
+      "free business growth audit, free automation audit, contact Trevyk, book free audit Noida, AI for business enquiry, website SEO audit India, Kiduart demo",
   },
   "/sitemap": {
     title: "Site map | Trevyk Technologies",

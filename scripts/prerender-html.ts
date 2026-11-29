@@ -19,6 +19,7 @@ import {
 } from "../src/config/seo";
 import { AI_HUB_FAQS } from "../src/data/aiHub";
 import { PORTFOLIO_FAQS, PORTFOLIO_PROJECTS } from "../src/data/portfolio";
+import { CONTACT_OFFER_FAQS, GROWTH_AUDIT } from "../src/data/offers";
 import {
   absoluteUrl,
   CANONICAL_SITE_URL,
@@ -78,7 +79,8 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
     paragraphs: [
       "Turning Vision Into Progress. Software, websites, AI, and digital growth tailored to how you operateso your business can grow with clarity.",
       "Trevyk (HQ Noida) works across India and remotely worldwide. We start from your business problem, then choose the right mix: presence, enquiries, systems, and practical AI when it helps.",
-      "Explore /portfolio for verified work, discuss a project at /contact, or see Kiduart on kiduart.com.",
+      `Free offer: ${GROWTH_AUDIT.title}. ${GROWTH_AUDIT.lead} Book at ${GROWTH_AUDIT.href}.`,
+      "Explore /portfolio for verified work, book a free audit at /contact?offer=growth_audit, or see Kiduart on kiduart.com.",
     ],
   },
   "/what-we-do": {
@@ -95,6 +97,7 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
       "Trevyk uses practical AI for growth and operations: custom agents, RAG over your documents, GenAI/LLM apps, and light ML beside tools you already run. Ready-to-scope offers are labelled separately from feasibility-led ML and educational compare guides. HQ in Noida; remote-first worldwide. Kiduart stays on kiduart.com.",
       "Problems we solve: repeat support and ops work, answers trapped in files, apps that must stay on budget, and actions that need a human gate on money, identity, or student records.",
       "Path: discover the workflow; prototype with an eval set; harden permissions and logging; operate with cost and quality checks.",
+      `Not sure where to start? Book the free ${GROWTH_AUDIT.title} at ${GROWTH_AUDIT.href}.`,
       "Start with /work/ai-agents, /work/rag-knowledge-assistants, /work/generative-ai-llm-apps, /work/ml-data-systems, /work/remote-software-ai-team, or /work/ai-for-schools. SEO notes live on /work/seo.",
     ],
   },
@@ -147,10 +150,11 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
     ],
   },
   "/contact": {
-    h1: "Tell us where growth is stuck. We reply in one business day",
+    h1: "Book a free Business Automation & Growth Audit — or tell us where growth is stuck",
     paragraphs: [
-      "Whether you need more enquiries, cleaner systems, Kiduart for a school, or practical AI beside your workname the business, city or timezone, and budget band. We reply within one business day.",
-      "Email contact@trevyk.com. WhatsApp +91 88106 64797. HQ Noida; remote-friendly worldwide. Prefer the form so context lands with the request.",
+      `${GROWTH_AUDIT.title}: ${GROWTH_AUDIT.lead}`,
+      "Whether you need more enquiries, cleaner systems, Kiduart for a school, or practical AI beside your work—name the business, city or timezone, and budget band. We reply within one business day.",
+      "Book the audit at /contact?offer=growth_audit. Email contact@trevyk.com. WhatsApp +91 88106 64797. HQ Noida; remote-friendly worldwide.",
     ],
   },
   "/sitemap": {
@@ -266,7 +270,9 @@ function bodyFor(route: string): string {
         ? faqBlockFrom(AI_HUB_FAQS)
         : route === "/portfolio"
           ? faqBlockFrom(PORTFOLIO_FAQS)
-          : "";
+          : route === "/contact"
+            ? faqBlockFrom(CONTACT_OFFER_FAQS)
+            : "";
 
   const portfolioBlock =
     route === "/portfolio"
@@ -420,7 +426,9 @@ function render(template: string, route: string): string {
         ? AI_HUB_FAQS
         : route === "/portfolio"
           ? PORTFOLIO_FAQS
-          : null;
+          : route === "/contact"
+            ? CONTACT_OFFER_FAQS
+            : null;
 
   const faqLd = faqSource?.length
     ? jsonScript("ld-faq", {

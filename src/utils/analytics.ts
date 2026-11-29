@@ -79,11 +79,24 @@ export function trackEvent(
   window.gtag("event", eventName, params);
 }
 
-export function trackContactSubmit(lane: string) {
+export function trackContactSubmit(lane: string, offer?: string) {
   trackEvent("generate_lead", {
     method: "contact_form",
     lane,
+    ...(offer ? { offer } : {}),
   });
+}
+
+export function trackOfferImpression(offer: string, surface: string) {
+  trackEvent("offer_impression", { offer, surface });
+}
+
+export function trackOfferDismiss(offer: string, surface: string) {
+  trackEvent("offer_dismiss", { offer, surface });
+}
+
+export function trackOfferCtaClick(offer: string, surface: string) {
+  trackEvent("offer_cta_click", { offer, surface });
 }
 
 export function trackDemoSubmit() {
