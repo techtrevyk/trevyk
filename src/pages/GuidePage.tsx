@@ -2,6 +2,8 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { getGuide } from "../data/guides";
 import { getWorkPageContent } from "../data/workPages";
+import { offerIdForPath } from "../data/offers";
+import { OfferStrip } from "../components/offers/OfferStrip";
 import { WorkGuideDeepDiveSection } from "../components/work/WorkGuideDeepDiveSection";
 import { WorkGuideFaqSection } from "../components/work/WorkGuideFaqSection";
 import { WorkGuideRelatedSection } from "../components/work/WorkGuideRelatedSection";
@@ -16,6 +18,7 @@ export const GuidePage: React.FC = () => {
   const { slug = "" } = useParams();
   const content = getWorkPageContent(slug);
   const guide = getGuide(slug);
+  const offerId = offerIdForPath(`/work/${slug}`);
 
   if (!content || !guide) {
     return <NotFoundPage />;
@@ -35,6 +38,8 @@ export const GuidePage: React.FC = () => {
         <WorkGuideFaqSection faqs={guide.faqs} />
       ) : null}
       <WorkGuideRelatedSection guide={guide} />
+
+      <OfferStrip offerId={offerId} surface={`guide_${slug}`} />
 
       <div className="relative bg-[#1a0f18] px-4 pb-16 pt-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">

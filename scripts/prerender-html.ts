@@ -75,12 +75,12 @@ const NAV: { href: string; label: string }[] = [
 
 const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
   "/": {
-    h1: "Technology built around your business  Trevyk Technologies",
+    h1: "Custom websites, AI agents, software & growth  Trevyk Technologies",
     paragraphs: [
-      "Turning Vision Into Progress. Software, websites, AI, and digital growth tailored to how you operateso your business can grow with clarity.",
-      "Trevyk (HQ Noida) works across India and remotely worldwide. We start from your business problem, then choose the right mix: presence, enquiries, systems, and practical AI when it helps.",
-      `Free offer: ${GROWTH_AUDIT.title}. ${GROWTH_AUDIT.lead} Book at ${GROWTH_AUDIT.href}.`,
-      "Explore /portfolio for verified work, book a free audit at /contact?offer=growth_audit, or see Kiduart on kiduart.com.",
+      "Turning Vision Into Progress. Software, websites, AI, and digital growth tailored to how you operate—so your business can grow with clarity.",
+      "Trevyk (HQ Noida / Delhi NCR) works across India and remotely worldwide. We start from your business problem, then choose the right mix: presence, enquiries, systems, and practical AI when it helps.",
+      `Free offer: ${GROWTH_AUDIT.title}. ${GROWTH_AUDIT.lead} Book at ${GROWTH_AUDIT.href}. Also: AI demo on your docs (/contact?offer=ai_demo) and Website + SEO Audit (/contact?offer=web_seo_audit).`,
+      "Explore /portfolio for verified work, /work/website-development-noida for local sites, /work/ai-agents for agents, or Kiduart on kiduart.com. LinkedIn: https://www.linkedin.com/company/trevyk",
     ],
   },
   "/what-we-do": {
@@ -120,9 +120,9 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
   "/who-we-are": {
     h1: "Who we are  growth partners with modern tech",
     paragraphs: [
-      "Trevyk Technologies helps real businesses grow. HQ in Noida, India; clients across India and remotely worldwide. Websites, software, SEO, campaigns, and practical AIplus Kiduart for schools.",
+      "Trevyk Technologies helps real businesses grow. HQ in Noida / Delhi NCR, India; clients across India and remotely worldwide. Websites, software, SEO, campaigns, and practical AI—plus Kiduart for schools.",
       "Verified milestones: Kiduart live on kiduart.com; three portfolio projects with clear status; remote-first delivery; practical AI with ready vs educational labels. Client stories appear only with written consent.",
-      "Turning Vision Into Progress means a clear problem, a measurable next release, and systems that fit real workflows. contact@trevyk.com · WhatsApp +91 88106 64797.",
+      "Public company profile: https://www.linkedin.com/company/trevyk. Email contact@trevyk.com · WhatsApp +91 88106 64797. We do not publish a personal CEO mobile for cold scrapers—use the company channels above.",
     ],
   },
   "/portfolio": {

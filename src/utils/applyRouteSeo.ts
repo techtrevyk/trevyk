@@ -19,7 +19,13 @@ import { SERVICES_DATA } from "../data/services";
 import { getGuide } from "../data/guides";
 import { AI_HUB_FAQS } from "../data/aiHub";
 import { PORTFOLIO_FAQS } from "../data/portfolio";
-import { CONTACT_OFFER_FAQS, GROWTH_AUDIT } from "../data/offers";
+import {
+  AI_DEMO,
+  CONTACT_OFFER_FAQS,
+  GROWTH_AUDIT,
+  SEO_AUDIT,
+  WEB_SEO_AUDIT,
+} from "../data/offers";
 
 function upsertMeta(
   selector: string,
@@ -339,21 +345,31 @@ export function applyRouteSeo(pathname: string) {
   }
 
   if (path === "/contact") {
+    const offeredBy = {
+      "@type": "Organization" as const,
+      name: SITE_NAME,
+      url: SITE_URL,
+    };
+    const freeOffers = [GROWTH_AUDIT, AI_DEMO, WEB_SEO_AUDIT, SEO_AUDIT];
     upsertJsonLd("ld-growth-offer", {
       "@context": "https://schema.org",
-      "@type": "Offer",
-      name: GROWTH_AUDIT.title,
-      description: GROWTH_AUDIT.lead,
-      url: absoluteUrl(GROWTH_AUDIT.href),
-      price: 0,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      category: "Business consultation",
-      offeredBy: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: SITE_URL,
-      },
+      "@type": "OfferCatalog",
+      name: "Trevyk free scoping offers",
+      itemListElement: freeOffers.map((o, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Offer",
+          name: o.title,
+          description: o.lead,
+          url: absoluteUrl(o.href),
+          price: 0,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          category: "Business consultation",
+          offeredBy,
+        },
+      })),
     });
   } else {
     document.getElementById("ld-growth-offer")?.remove();

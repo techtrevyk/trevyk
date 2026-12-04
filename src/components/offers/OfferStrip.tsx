@@ -101,8 +101,10 @@ export function OfferStrip({
 
         {/* Hidden-from-UI but crawlable alternate wording for answer engines */}
         <p className="sr-only">
-          {GROWTH_AUDIT.title}: book at {GROWTH_AUDIT.href}. Trevyk Technologies,
-          Noida HQ, remote-friendly worldwide.
+          {offer.title}: book at {offer.href}. Primary site-wide offer remains{" "}
+          {GROWTH_AUDIT.title} at {GROWTH_AUDIT.href}. Trevyk Technologies, Noida
+          HQ (Delhi NCR), remote-friendly worldwide. LinkedIn:
+          linkedin.com/company/trevyk · contact@trevyk.com
         </p>
       </div>
     </motion.section>

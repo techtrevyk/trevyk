@@ -257,10 +257,119 @@ We do **not** sell “GEO packages” that promise AI Overview citations.
 - Offer R&D locked → `docs/growth/OFFER-LEAD-STRATEGY.md`: primary **Free Business Automation & Growth Audit**; page overlays; no day-of-week rotation; soft bottom-sheet + inline CTA; GA4 offer events.
 - Weeks 1–2 offer UI shipped: nav/home CTAs, `OfferCapture`, `OfferStrip`, contact chips + consent + `?offer=`, GA4 `offer_*` + lead `offer`, contact FAQ/Offer JSON-LD, prerender + llms audit copy.
 
+---
+
+### 2026-12-01 — Full GA4 + GSC re-audit (optimizer pass)
+
+**Live site check:** Portfolio + Free Growth Audit offer + ~30 sitemap URLs (lastmod 2026-11-29) are **live** on www.trevyk.in.
+
+#### Scorecard vs prior audits
+
+| Metric | Baseline 11-25 | Audit 11-27 | **Audit 12-01** | Trend |
+| --- | --- | --- | --- | --- |
+| GSC impr / 28d | ~5–20 | 25 | **30** | Slight ↑ |
+| GSC clicks / 28d | ~0–3 | 3 | **3** | Flat |
+| GSC CTR / pos | — | 12% / 10.5 | **10% / 16.1** | Pos worse (low-N noise) |
+| GSC external links | 0 | 0 | **0** | Unchanged blocker |
+| Indexed / not indexed | — | — | **25 / 7** | OK; 3 redirect + 3 crawled-not-indexed + 1 discovered |
+| GenAI features impr / 28d | 21 / 3m | — | **8 / 28d** | Present but tiny |
+| GA4 sessions / 28d | very low | low | **68** | ↑ (mostly Direct) |
+| GA4 active users / 28d | — | — | **~29** (pages report) | ↑ |
+| GA4 active users / 7d | ~2–3 | — | **12 (+300%)** | On-site engagement ↑ |
+| Key events / leads | 0 | 0 | **0** | No conversions yet |
+
+#### What improved (on-site / product)
+
+- **Engagement is real:** `/portfolio` 70 views · 2m03s avg; `/ai` 36 views · 2m46s; `/our-products` 37 · 1m45s; `/contact` 40 views (intent path exists).
+- **Channel mix (28d):** Direct 51 (75%) · Organic Search 13 (19%) · Organic Social 2 · Referral 2. Engagement rate **61.8%**.
+- Money pages + offer CTAs are live; visitors who land dig into portfolio/AI (good SXO signal).
+
+#### What did **not** improve (acquisition / targeted clients)
+
+- **Google Search is still not sending commercial buyers.** Top queries are scraper/LinkedIn/CEO dumps only (3 queries, 1 impr each, 0 clicks from those).
+- **No commercial query impressions** for “AI agents”, “RAG”, “website development Noida”, etc.
+- **External referring domains still 0** in GSC Links (kiduart/LinkedIn still not counted — authority gap remains #1).
+- **0 key events / 0 qualified leads** — audit offer not converting yet (or `generate_lead` never QA’d / not marked Key event).
+- Money guides mostly **absent from GSC page list** (`/portfolio`, Noida, GenAI, remote team ≈ 0 organic impressions). Tiny organic signals only on home, what-we-do, legacy `/about`+`/kiduart`, technology, custom-websites, ai-agents, rag-vs-fine-tuning.
+
+#### Targeted audience verdict
+
+| Audience path | Status |
+| --- | --- |
+| Organic commercial (India SMB / AI buyers) | **Not reaching** — brand/scrape SERP only |
+| Direct / owner / LinkedIn warm | **Yes** — most sessions; deep pages work |
+| Referral (kiduart etc.) | **Tiny** (2 sessions); Links report still 0 |
+| AI Overviews | **Trace** (8 impr/28d, mostly home) |
+
+**Bottom line:** Site quality + engagement improved after portfolio/offer work. **Discovery to targeted clients via Google has not moved.** Waiting on more on-site SEO alone will not fix authority/0-backlink + zero commercial rankings.
+
+#### Priority changes now (optimizer order)
+
+1. **Authority off-site (this week — owner):** Publish Dev.to draft; LinkedIn Posts B/C/D with deep links to `/work/rag-vs-fine-tuning`, `/work/ai-agents`, `/portfolio`, audit CTA; submit 1–2 directories from NAP pack. Goal: leave **0 external links**.
+2. **You — measurement:** Private-window Realtime: contact submit + WhatsApp + soft offer → confirm `generate_lead` / `offer_*`; mark `generate_lead` as **Key event**.
+3. **You — GSC:** URL Inspection + Request indexing for `/portfolio`, `/solutions`, `/work/website-development-noida`, `/work/generative-ai-llm-apps`, `/work/rag-knowledge-assistants`, `/work/remote-software-ai-team`, `/contact?` not needed — `/contact`. Resubmit sitemap after any deploy.
+4. **Agent — Weeks 3–4 offer overlays:** page-specific AI demo / web SEO audit strips (per `OFFER-LEAD-STRATEGY.md`) so warm Direct traffic converts harder.
+5. **Agent — crawl hygiene:** keep `/about`→`/who-we-are` and `/kiduart` redirects clean; prefer www in all outbound posts (legacy paths still eat GenAI + web impressions).
+6. **Outreach parallel to SEO:** 10–15 warm LinkedIn DMs / week offering Free Growth Audit (honest) — organic cannot be the only pipeline while domain is ~3 months old with 0 links.
+7. GBP still deferred until permanent address.
+
+---
+
+### 2026-12-04 — Full GA4 + GSC re-audit + on-site ship
+
+#### Scorecard vs prior audits
+
+| Metric | Baseline 11-25 | 11-27 | 12-01 | **12-04** | Trend |
+| --- | --- | --- | --- | --- | --- |
+| GSC impr / 28d | ~5–20 | 25 | 30 | **28** | Flat (noise) |
+| GSC clicks / 28d | ~0–3 | 3 | 3 | **2** | Flat/slight ↓ |
+| GSC CTR / pos | — | 12% / 10.5 | 10% / 16.1 | **7.1% / 14.5** | Still page 2-ish |
+| GSC external links | 0 | 0 | 0 | **0** | Still #1 blocker |
+| Indexed pages | — | — | 25 | **29** | ↑ (+4) |
+| Not indexed | — | — | 7 (3 reasons) | **7 (4 reasons)** | +alternate canonical |
+| GenAI impr / 28d | — | — | 8 | **6** | Trace |
+| GA4 sessions / 28d | low | low | 68 | **80** | ↑ |
+| Engaged sessions | — | — | 42 | **51** | ↑ |
+| Engagement rate | — | — | 61.8% | **63.8%** | ↑ |
+| Key events / leads | 0 | 0 | 0 | **0** | Unchanged |
+| GA4 AU / 7d | ~2–3 | — | 12 | **13 (+8%)** | Steady |
+| New channel | — | — | — | **AI Assistant (Gemini) 1 session** | First AIO referral |
+
+#### Channels (GA 28d)
+
+Direct 61 (76%) · Organic Search 14 (17.5%) · Organic Social 2 · Referral 2 · **AI Assistant 1**
+
+#### Geography / audience (GA 7d cities)
+
+Agra 5 · Faridabad 4 · Delhi 2 · Greater Noida 1 · Mathura 1 — **NCR/UP belt is live.** Organic commercial SERP still missing.
+
+#### GSC pages (28d) — still brand/hub heavy
+
+Home 2c/9i · what-we-do 8i · technology 8i · /kiduart 7i · /about 6i · who-we-are 4i · contact 3i · ai-agents 2i · rag-vs-fine-tuning 2i · portfolio/custom-websites/ai/rag **1i each**. Queries still scraper/LinkedIn/CEO only.
+
+#### GA pages (28d) engagement winners
+
+`/` 337 · `/portfolio` 72 (2m09s) · `/contact` 66 · `/ai` 36 (2m46s) · `/our-products` 35 (2m03s). Contact views ↑ vs 12-01; still **0 converts**.
+
+#### Verdict
+
+- On-site quality + indexing + engagement **continue to improve**.
+- Targeted clients via Google Search: **still not** (0 commercial queries).
+- Gemini cited/referred once — keep AEO/`llms.txt` strong.
+- Authority (0 external links) remains the ceiling.
+
+#### Shipped this session (deploy required)
+
+1. Weeks 3–4 **page offer overlays**: `ai_demo`, `web_seo_audit`, `seo_audit` + `offerIdForPath`; OfferStrip on all `/work/*` guides; AI hub uses AI demo; soft capture follows path.
+2. **Keyword/CTR titles**: home aligned with commercial `index.html` title; what-we-do / AI / portfolio / technology / who-we-are meta rewritten for India/Noida/Delhi NCR + LinkedIn entity (scrape queries).
+3. Guides: AI agents + Noida landing keywords/cities (Faridabad, Greater Noida).
+4. Sitemap `lastmod` → **2026-12-04**; `llms.txt` + prerender home/who-we-are entity/offer depth.
+
 ## Next actions (agent do these in order)
 
-1. **You:** Deploy (portfolio + offers + sitemap XSLT fix).
-2. **You:** GA4 Realtime QA — WhatsApp, contact form, soft capture CTA → `generate_lead` / `offer_*`; mark `generate_lead` Key event.
-3. **Agent (weeks 3–4):** AI demo + SEO audit page overlays.
-4. **You:** Optional Sports Academy screens; AGL permission reconfirm.
-5. GBP only when a permanent address exists.
+1. **You:** Deploy this session’s offer overlays + SEO meta + sitemap.
+2. **You:** GSC → resubmit sitemap; URL Inspection + Request indexing for `/portfolio`, `/work/ai-agents`, `/work/website-development-noida`, `/work/rag-knowledge-assistants`, `/ai`, `/who-we-are`.
+3. **You:** GA4 Realtime QA on `?offer=ai_demo` / `web_seo_audit` + mark `generate_lead` Key event.
+4. **You:** Off-site still critical — Dev.to + LinkedIn B/C/D + 1–2 directories (Links = 0).
+5. **You:** Warm outreach in NCR cities already appearing (Delhi / Faridabad / Greater Noida / Agra) with Free Growth Audit.
+6. GBP only when a permanent address exists.

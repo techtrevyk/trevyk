@@ -237,9 +237,9 @@ export const GUIDES: Guide[] = [
     slug: "ai-agents",
     title: "Custom AI agent development for business workflows",
     description:
-      "Scoped AI agents that call your tools, follow role rules, and escalate to humanspractical AI solutions for startups and product teams worldwide.",
+      "Scoped AI agents that call your tools, follow role rules, and escalate to humans—practical AI for startups and product teams in India and worldwide. Free AI demo on your docs.",
     keywords:
-      "custom AI agent development, business AI agents, LLM workflow automation, Gemini agents, human-in-the-loop AI, hire AI agent developers",
+      "custom AI agent development India, AI agent development Noida, business AI agents, LLM workflow automation, Gemini agents, human-in-the-loop AI, hire AI agent developers Delhi NCR",
     kicker: "AI agents",
     image: "/images/ai-agents-workflow.jpg",
     alt: "Painterly diagram of an AI agent workflow with tool steps and an approval checkpoint",
@@ -637,9 +637,9 @@ export const GUIDES: Guide[] = [
     slug: "website-development-noida",
     title: "Website development company in Noida  custom sites that get found",
     description:
-      "Custom website development in Noida and Delhi NCR: SEO-ready pages, starter plans, and a clear enquiry path for local businesses and startups.",
+      "Custom website development in Noida, Greater Noida, Faridabad, and Delhi NCR: SEO-ready pages, starter plans, clear enquiry path. Free Website + SEO Audit available.",
     keywords:
-      "website development company Noida, custom website development Noida, web design Noida, affordable website Delhi NCR, SEO website Noida",
+      "website development company Noida, custom website development Noida, web design Greater Noida, website company Faridabad, affordable website Delhi NCR, SEO website Noida",
     kicker: "Noida",
     image: "/images/growth-website.jpg",
     alt: "Painting of a founder reviewing a website on a laptop",

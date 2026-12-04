@@ -11,37 +11,37 @@ export interface RouteSeo {
 
 export const ROUTE_SEO: Record<string, RouteSeo> = {
   "/": {
-    title: "Technology Built Around Your Business | Trevyk",
+    title: "Custom Website, AI Agents, Software & Growth | Trevyk",
     description:
-      "Trevyk builds software, websites, AI, and digital growth around how your business works. Book a free Business Automation & Growth Audit. Remote-ready. HQ Noida.",
+      "Trevyk (Noida / Delhi NCR) builds custom websites, AI agents, RAG assistants, GenAI apps, and software for growing businesses—plus SEO. Free Growth Audit. Remote-ready worldwide.",
     crumb: "Home",
     keywords:
-      "free business growth audit, custom software development, AI agents RAG GenAI, digital growth, business websites SEO, remote software team, Trevyk Technologies",
+      "custom website development Noida, AI agent development India, RAG knowledge assistants, generative AI apps, free business growth audit, Delhi NCR software company, Trevyk Technologies",
   },
   "/what-we-do": {
-    title: "End-to-End Business Growth Solutions | Trevyk",
+    title: "Websites, AI Agents, SEO & Software | What We Do | Trevyk",
     description:
-      "From being found online to converting enquiries and running day-to-day workwebsites, SEO, campaigns, software, mobile, partnerships, and AI. Built around your business goals.",
+      "Custom websites, AI agents, RAG, GenAI, SEO, campaigns, and software for SMBs and startups. Noida HQ; India and remote. Start with a free Growth Audit.",
     crumb: "What we do",
     keywords:
-      "business growth solutions, digital growth for SMBs, AI agents for business, SEO and websites, custom software for growth",
+      "custom website development, AI agents for business, SEO services India, custom software Noida, digital growth for SMBs, Trevyk services",
   },
   "/ai": {
-    title: "AI That Helps Your Business Move Faster | Trevyk",
+    title: "Custom AI Agents, RAG & GenAI Apps | Trevyk",
     description:
-      "Agents, RAG knowledge assistants, GenAI/LLM apps, and scoped MLused to cut repeat work, answer from your docs, and support growth. Practical AI with clear delivery boundaries.",
+      "Practical AI for business: custom agents with tool calling, RAG knowledge assistants, GenAI/LLM apps, and scoped ML. Free AI demo on your docs (limited slots). Noida + remote.",
     crumb: "AI",
     keywords:
-      "AI for business growth, custom AI agents, RAG assistants, generative AI apps, business automation AI, Trevyk AI",
+      "custom AI agent development India, RAG assistants, generative AI app development, LLM workflow automation, AI for business Noida, Trevyk AI",
   },
   "/portfolio": {
     title:
-      "Software & Website Portfolio | Case Studies | Trevyk Technologies",
+      "Software & Website Case Studies | Portfolio | Trevyk",
     description:
-      "Trevyk portfolio case studies: KIDUART school ERP (live), AGL Creatives client website, Sports Academy software in build, plus NDA work. Stack, duration, and status on every study—Noida HQ, remote-friendly.",
+      "Verified Trevyk work: KIDUART school ERP (live), AGL Creatives client website, Sports Academy software in build, plus NDA projects. Stack, duration, and status—Noida HQ, remote-friendly.",
     crumb: "Portfolio",
     keywords:
-      "software development portfolio India, web development case studies Noida, school ERP case study, custom website portfolio, Kiduart school ERP, Trevyk portfolio, client website development, sports academy software",
+      "software development portfolio India, web development case studies Noida, school ERP case study, custom website portfolio Delhi NCR, Kiduart school ERP, Trevyk portfolio",
   },
   "/solutions": {
     title:
@@ -53,12 +53,12 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       "industry software solutions, interior architecture website, beauty wellness booking, manufacturing ERP modules, white label agency development",
   },
   "/technology": {
-    title: "Technology & Architecture | TREVYK Technologies",
+    title: "AI, Web & Software Architecture | Technology | Trevyk",
     description:
-      "How Trevyk designs websites, web apps, AI services, and school systems that stay maintainable: modular architecture, LLM/RAG integration patterns, documented handoff, and security we ship.",
+      "How Trevyk designs maintainable websites, web apps, and AI (LLM/RAG agents): modular architecture, documented handoff, and security we actually ship. Noida practice.",
     crumb: "Technology",
     keywords:
-      "software architecture, AI engineering stack, RAG architecture, modular systems, Trevyk",
+      "software architecture India, AI engineering stack, RAG architecture, LLM integration patterns, modular systems Trevyk",
   },
   "/our-products": {
     title: "Kiduart School ERP | TREVYK Technologies",
@@ -75,12 +75,12 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     keywords: "software delivery process, scoped builds, Trevyk engineering",
   },
   "/who-we-are": {
-    title: "Who We Are | Trevyk Technologies",
+    title: "About Trevyk Technologies | Noida Software & AI Team",
     description:
-      "We exist to help real businesses grow with modern technologypresence, enquiries, software, and AI. HQ in Noida; clients across India and worldwide. Honest claims only.",
+      "Trevyk Technologies (HQ Noida) helps businesses grow with websites, software, SEO, and practical AI. LinkedIn: linkedin.com/company/trevyk. Email contact@trevyk.com. Honest claims only.",
     crumb: "Who we are",
     keywords:
-      "Who we are Trevyk, business growth partner, Turning Vision Into Progress, Kiduart",
+      "Trevyk Technologies Noida, about Trevyk, software company Delhi NCR, Kiduart school ERP builder, contact@trevyk.com, LinkedIn Trevyk",
   },
   "/contact": {
     title:

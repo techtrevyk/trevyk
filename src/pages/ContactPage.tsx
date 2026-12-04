@@ -27,8 +27,8 @@ import { buildWhatsAppChatUrl } from "../utils/whatsappChat";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   CONTACT_OFFER_FAQS,
-  GROWTH_AUDIT,
   OFFER_INTENT_CHIPS,
+  getOffer,
   parseOfferId,
   type OfferId,
   type OfferIntent,
@@ -103,7 +103,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
   const formType = needToApiType(need);
   const leadLane = need === "kiduart" ? "kiduart" : need;
-  const bookingAudit = activeOffer === "growth_audit";
+  const bookingAudit = Boolean(activeOffer);
+  const activeOfferCopy = activeOffer ? getOffer(activeOffer) : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,8 +124,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
     const locationLine = formData.location.trim()
       ? `Location / timezone: ${formData.location.trim()}\n`
       : "";
-    const offerLine = bookingAudit
-      ? `Offer: ${GROWTH_AUDIT.title}\n`
+    const offerLine = activeOfferCopy
+      ? `Offer: ${activeOfferCopy.title}\n`
       : "";
     const intentLine = intentLabel ? `Intent chip: ${intentLabel}\n` : "";
 
@@ -149,7 +150,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       }
       trackContactSubmit(
         leadLane,
-        bookingAudit ? "growth_audit" : undefined,
+        activeOffer ?? undefined,
       );
       if (bookingAudit) markOfferConverted();
       setSubmitted(true);
@@ -191,18 +192,18 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 className="h-2 w-2 shrink-0 rounded-full bg-[#E8A9C2] shadow-[0_0_10px_rgba(232,169,194,0.85)]"
                 aria-hidden
               />
-              {bookingAudit ? GROWTH_AUDIT.eyebrow : "Contact us"}
+              {activeOfferCopy ? activeOfferCopy.eyebrow : "Contact us"}
             </div>
 
             <h1
               id="contact-hero-heading"
               className="mt-5 font-heading text-[clamp(1.85rem,4.2vw,2.85rem)] font-bold leading-[1.1] tracking-tight text-[#F8F6FB]"
             >
-              {bookingAudit ? (
+              {activeOfferCopy ? (
                 <>
-                  Book your free Growth Audit.{" "}
+                  {activeOfferCopy.title}.{" "}
                   <span className="bg-gradient-to-r from-[#F8F6FB] via-[#D4C4DC] to-[#E8A9C2] bg-clip-text text-transparent">
-                    30 minutes. Clear next steps.
+                    Clear next steps.
                   </span>
                 </>
               ) : (
@@ -216,8 +217,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             </h1>
 
             <p className="mt-5 max-w-md text-base leading-relaxed text-[#E7E1F0] sm:text-[17px]">
-              {bookingAudit
-                ? GROWTH_AUDIT.lead
+              {activeOfferCopy
+                ? activeOfferCopy.lead
                 : "Business type, city or timezone, and what you want more of—enquiries, clarity, or systems that keep up. We reply within one business day with a practical next-step plan."}
             </p>
 
@@ -474,8 +475,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                     <Send className="h-4 w-4" aria-hidden />
                     {isSubmitting
                       ? "Sending…"
-                      : bookingAudit
-                        ? GROWTH_AUDIT.ctaLabel
+                      : activeOfferCopy
+                        ? activeOfferCopy.ctaLabel
                         : "Send message"}
                   </button>
                   <p className="text-center text-[11px] leading-relaxed text-[#B9A6D1]/90">

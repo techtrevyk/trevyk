@@ -1,6 +1,6 @@
 # Trevyk offer & lead capture strategy
 
-**Status:** R&D locked · ready to implement in phases  
+**Status:** Weeks 1–2 live · Weeks 3–4 overlays shipped in code (2026-12-04) — deploy required  
 **Site:** https://www.trevyk.in  
 **Rule:** Honest free offers only (no “free website” as the site-wide hero offer).  
 **Positioning:** Technology built around your business — audit/scoping first, then quote.

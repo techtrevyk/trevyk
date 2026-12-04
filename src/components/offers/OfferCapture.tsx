@@ -4,8 +4,9 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  GROWTH_AUDIT,
   OFFER_STORAGE,
+  getOffer,
+  offerIdForPath,
   type OfferId,
 } from "../../data/offers";
 import {
@@ -59,7 +60,8 @@ export function OfferCapture() {
   const reduceMotion = useReducedMotion() ?? false;
   const [open, setOpen] = useState(false);
   const [armed, setArmed] = useState(false);
-  const offerId: OfferId = GROWTH_AUDIT.id;
+  const offerId: OfferId = offerIdForPath(location.pathname);
+  const offer = getOffer(offerId);
   const surface =
     location.pathname === "/" ? "home_soft_capture" : "route_soft_capture";
 
@@ -204,7 +206,7 @@ export function OfferCapture() {
             <div className="relative px-5 pb-6 pt-5 sm:px-6 sm:pb-7 sm:pt-6">
               <div className="mb-4 flex items-start justify-between gap-3">
                 <p className="font-mono-accent text-[10px] uppercase tracking-[0.22em] text-[#E8A9C2]">
-                  {GROWTH_AUDIT.eyebrow}
+                  {offer.eyebrow}
                 </p>
                 <button
                   type="button"
@@ -223,21 +225,21 @@ export function OfferCapture() {
                 id="offer-capture-title"
                 className="font-heading text-xl font-bold leading-snug tracking-tight text-[#F8F6FB] sm:text-2xl"
               >
-                {GROWTH_AUDIT.title}
+                {offer.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#D8CCE6]">
-                {GROWTH_AUDIT.lead}
+                {offer.lead}
               </p>
 
               <ul className="mt-4 space-y-1.5 font-mono-accent text-[11px] text-[#B9A6D1]">
-                {GROWTH_AUDIT.bullets.map((b) => (
+                {offer.bullets.map((b) => (
                   <li key={b}>· {b}</li>
                 ))}
               </ul>
 
               <div className="mt-6 flex flex-col gap-2.5">
                 <Link
-                  to={GROWTH_AUDIT.href}
+                  to={offer.href}
                   onClick={() => {
                     soundEngine.playClick("hero");
                     trackOfferCtaClick(offerId, surface);
@@ -246,7 +248,7 @@ export function OfferCapture() {
                   }}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E8A9C2] to-[#d892ad] px-5 py-3.5 font-heading text-sm font-semibold text-[#1E1024]"
                 >
-                  {GROWTH_AUDIT.ctaLabel}
+                  {offer.ctaLabel}
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </Link>
                 <button
@@ -257,7 +259,7 @@ export function OfferCapture() {
                   }}
                   className="py-2 font-heading text-sm font-semibold text-[#B9A6D1] transition hover:text-[#E8A9C2]"
                 >
-                  {GROWTH_AUDIT.dismissLabel}
+                  {offer.dismissLabel}
                 </button>
               </div>
             </div>

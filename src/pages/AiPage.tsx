@@ -13,7 +13,7 @@ export const AiPage: React.FC = () => {
       <AiWhatWeBuildSection />
       <AiUseCasesSection />
       <AiApproachSection />
-      <OfferStrip surface="ai_inline" />
+      <OfferStrip offerId="ai_demo" surface="ai_inline" />
       <AiDiscussProjectSection />
     </div>
   );
