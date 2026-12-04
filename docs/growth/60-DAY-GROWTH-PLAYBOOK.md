@@ -367,15 +367,15 @@ Home 2c/9i · what-we-do 8i · technology 8i · /kiduart 7i · /about 6i · who-
 
 #### Live verify (2026-12-04 evening)
 
-- **Live:** home commercial title + multi-offer prerender; sitemap lastmod 12-04; `llms.txt` multi-offer; `/ai` title + **SPA OfferStrip “Free AI assistant demo”**; `/work/custom-websites` **“Free Website + SEO Audit”**; who-we-are LinkedIn entity copy.
-- **GSC:** sitemap resubmitted **Success** (2026-12-04). Discovered count may lag until next read (was showing 23).
-- **Follow-up code (redeploy):** prerender shells for `/ai`, `/contact`, `/what-we-do`, guides now include path offer blocks + AI demo CTA (crawlable); custom-websites title spacing fix.
+- **Live (redeploy confirmed):** `/ai` crawlable AI demo block; `/contact` all four free offers; `/what-we-do` + `/portfolio` offer shells; `/work/ai-agents` + `/work/custom-websites` path offers; title spacing on custom websites.
+- **GSC:** sitemap resubmitted **Success** (2026-12-04).
+- **New doc:** `docs/growth/TRAFFIC-POSTING-PLAYBOOK.md` — LinkedIn Post B copy-paste + Dev.to + DMs + directories (primary traffic lever while Links = 0).
+- **Code pending redeploy:** SPA `OfferStrip` on `/portfolio` + `/solutions`; solutions prerender offer block.
 
 ## Next actions (agent do these in order)
 
-1. **You:** Redeploy prerender/offer-shell + title-spacing fix from this verify pass.
-2. **You:** GSC URL Inspection + Request indexing for `/portfolio`, `/work/ai-agents`, `/work/website-development-noida`, `/work/rag-knowledge-assistants`, `/ai`, `/who-we-are`.
-3. **You:** GA4 Realtime QA on `?offer=ai_demo` / `web_seo_audit` + mark `generate_lead` Key event.
-4. **You:** Off-site still critical — Dev.to + LinkedIn B/C/D + 1–2 directories (Links = 0).
-5. **You:** Warm outreach in NCR cities already appearing (Delhi / Faridabad / Greater Noida / Agra) with Free Growth Audit.
-6. GBP only when a permanent address exists.
+1. **You:** Deploy portfolio/solutions OfferStrip pass.
+2. **You (this week — traffic):** Post LinkedIn **Post B** from `TRAFFIC-POSTING-PLAYBOOK.md`; publish Dev.to draft; 1–2 directories; 10 warm Free Audit DMs (NCR).
+3. **You:** GSC Request indexing on `/portfolio`, `/work/ai-agents`, `/work/website-development-noida`, `/work/rag-vs-fine-tuning`, `/ai`.
+4. **You:** GA4 mark `generate_lead` Key event + Realtime QA.
+5. GBP only when a permanent address exists.

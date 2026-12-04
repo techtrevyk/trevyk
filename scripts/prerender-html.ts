@@ -301,7 +301,10 @@ function bodyFor(route: string): string {
 
   const extra = guide
     ? `${sectionsBlock}<h2>What you leave with</h2>${textList(guide.points)}${faqBlock}${offerBlock}<p><a href="/contact">Start this conversation</a></p><p><a href="/ai">AI solutions hub</a></p>`
-    : route === "/ai" || route === "/what-we-do" || route === "/portfolio"
+    : route === "/ai" ||
+        route === "/what-we-do" ||
+        route === "/portfolio" ||
+        route === "/solutions"
       ? offerBlock
       : "";
 

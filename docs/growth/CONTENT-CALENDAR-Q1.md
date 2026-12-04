@@ -6,7 +6,7 @@
 | Week | Dates (approx) | LinkedIn (from sprint pack)                                  | On-site / publish                                               |
 | ---- | -------------- | ------------------------------------------------------------ | --------------------------------------------------------------- |
 | 1    | Done           | Post A agent vs chatbot ✅                                   | Phase 2 guides live                                             |
-| 2    | ~Dec 1–7       | **Post B** RAG vs fine-tuning                                | Light FAQ refresh on `/work/rag-knowledge-assistants` if needed |
+| 2    | ~Dec 1–7       | **Post B** RAG vs fine-tuning — copy in `TRAFFIC-POSTING-PLAYBOOK.md` | Prerender + offer overlays live (verified 12-04)                |
 | 2b   | same week      | Optional: remote team post → `/work/remote-software-ai-team` | Push global positioning (HQ Noida ≠ Noida-only)                 |
 | 3    | ~Dec 8–14      | **Post C** Noida websites _or_ remote hire                   | Confirm `/work/website-development-noida` + remote page indexed |
 | 4    | ~Dec 15–21     | **Post D** who-we-are / trust                                | Publish Dev.to draft (`docs/growth/publish/DEVTO-…`)            |

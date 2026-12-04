@@ -76,16 +76,26 @@ Default for most SMB knowledge problems: retrieval first. Fine-tune only when a 
 
 Guide: https://www.trevyk.in/work/rag-vs-fine-tuning
 
+Want a doc-grounded demo on up to 5 of your files?  
+https://www.trevyk.in/contact?offer=ai_demo
+
+Trevyk Technologies · Noida / Delhi NCR  
+#RAG #AIAgents #NoidaTech #GenerativeAI
+
 ### Post C Noida websites
 
-Searching “website development company Noida”? You need a page that names the city, the offer, and the enquiry pathnot a template with a logo swap.
+Searching “website development company Noida”? You need a page that names the city, the offer, and the enquiry path—not a template with a logo swap.
 
 https://www.trevyk.in/work/website-development-noida
 
+Free Website + SEO Audit: https://www.trevyk.in/contact?offer=web_seo_audit
+
 ### Post D Practice / trust
 
-Where we work, what we ship, how to reach uswithout invented client counts:  
+Where we work, what we ship, how to reach us—without invented client counts:  
 https://www.trevyk.in/who-we-are
+
+Free Growth Audit: https://www.trevyk.in/contact?offer=growth_audit
 
 ---
 
