@@ -29,7 +29,7 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "custom-websites",
-    title: "Custom websites that bring enquiriesnot just a brochure",
+    title: "Custom websites that bring enquiries — not just a brochure",
     description:
       "How Trevyk scopes a website around your business growth: clear offer, search-ready pages, enquiry path, and a starter plan you can afford.",
     keywords:

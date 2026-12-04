@@ -19,7 +19,15 @@ import {
 } from "../src/config/seo";
 import { AI_HUB_FAQS } from "../src/data/aiHub";
 import { PORTFOLIO_FAQS, PORTFOLIO_PROJECTS } from "../src/data/portfolio";
-import { CONTACT_OFFER_FAQS, GROWTH_AUDIT } from "../src/data/offers";
+import {
+  AI_DEMO,
+  CONTACT_OFFER_FAQS,
+  GROWTH_AUDIT,
+  SEO_AUDIT,
+  WEB_SEO_AUDIT,
+  getOffer,
+  offerIdForPath,
+} from "../src/data/offers";
 import {
   absoluteUrl,
   CANONICAL_SITE_URL,
@@ -88,7 +96,7 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
     paragraphs: [
       "Presence and SEO so buyers find you. Paths that turn visits into conversations. Software and mobile apps for how the team works. Campaigns when you need reach. AI agents, RAG, and GenAI when repeat work or buried knowledge is the bottleneck. Partnerships for agencies. Kiduart remains the school ERP product lane.",
       "Each guide below is a deep cut you can hand to a founder or ops lead. The story is the same: your business first, tools second.",
-      "From this catalogue, see /portfolio, then /contactso a search for AI agents or local websites still lands on a form with context.",
+      "From this catalogue, see /portfolio, then /contact so a search for AI agents or local websites still lands on a form with context. Free Growth Audit: /contact?offer=growth_audit · Website + SEO Audit: /contact?offer=web_seo_audit · AI demo: /contact?offer=ai_demo.",
     ],
   },
   "/ai": {
@@ -97,7 +105,7 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
       "Trevyk uses practical AI for growth and operations: custom agents, RAG over your documents, GenAI/LLM apps, and light ML beside tools you already run. Ready-to-scope offers are labelled separately from feasibility-led ML and educational compare guides. HQ in Noida; remote-first worldwide. Kiduart stays on kiduart.com.",
       "Problems we solve: repeat support and ops work, answers trapped in files, apps that must stay on budget, and actions that need a human gate on money, identity, or student records.",
       "Path: discover the workflow; prototype with an eval set; harden permissions and logging; operate with cost and quality checks.",
-      `Not sure where to start? Book the free ${GROWTH_AUDIT.title} at ${GROWTH_AUDIT.href}.`,
+      `Prefer a doc-grounded start? ${AI_DEMO.title}: ${AI_DEMO.lead} Book at ${AI_DEMO.href}. Or the broader ${GROWTH_AUDIT.title} at ${GROWTH_AUDIT.href}.`,
       "Start with /work/ai-agents, /work/rag-knowledge-assistants, /work/generative-ai-llm-apps, /work/ml-data-systems, /work/remote-software-ai-team, or /work/ai-for-schools. SEO notes live on /work/seo.",
     ],
   },
@@ -153,8 +161,10 @@ const PAGE_COPY: Record<string, { h1: string; paragraphs: string[] }> = {
     h1: "Book a free Business Automation & Growth Audit — or tell us where growth is stuck",
     paragraphs: [
       `${GROWTH_AUDIT.title}: ${GROWTH_AUDIT.lead}`,
+      `${AI_DEMO.title}: ${AI_DEMO.lead} Book at ${AI_DEMO.href}.`,
+      `${WEB_SEO_AUDIT.title}: ${WEB_SEO_AUDIT.lead} Book at ${WEB_SEO_AUDIT.href}. ${SEO_AUDIT.title}: ${SEO_AUDIT.lead} Book at ${SEO_AUDIT.href}.`,
       "Whether you need more enquiries, cleaner systems, Kiduart for a school, or practical AI beside your work—name the business, city or timezone, and budget band. We reply within one business day.",
-      "Book the audit at /contact?offer=growth_audit. Email contact@trevyk.com. WhatsApp +91 88106 64797. HQ Noida; remote-friendly worldwide.",
+      "Primary booking: /contact?offer=growth_audit. Email contact@trevyk.com. WhatsApp +91 88106 64797. HQ Noida / Delhi NCR; remote-friendly worldwide. LinkedIn: https://www.linkedin.com/company/trevyk",
     ],
   },
   "/sitemap": {
@@ -286,9 +296,14 @@ function bodyFor(route: string): string {
           .join("")}<p><a href="/our-products">Products catalogue</a> · <a href="/contact">Discuss a project</a></p>`
       : "";
 
+  const pageOffer = getOffer(offerIdForPath(route));
+  const offerBlock = `<h2>${escapeHtml(pageOffer.title)}</h2><p>${escapeHtml(pageOffer.lead)}</p>${textList([...pageOffer.bullets])}<p><a href="${escapeHtml(pageOffer.href)}">${escapeHtml(pageOffer.ctaLabel)}</a></p>`;
+
   const extra = guide
-    ? `${sectionsBlock}<h2>What you leave with</h2>${textList(guide.points)}${faqBlock}<p><a href="/contact">Start this conversation</a></p><p><a href="/ai">AI solutions hub</a></p>`
-    : "";
+    ? `${sectionsBlock}<h2>What you leave with</h2>${textList(guide.points)}${faqBlock}${offerBlock}<p><a href="/contact">Start this conversation</a></p><p><a href="/ai">AI solutions hub</a></p>`
+    : route === "/ai" || route === "/what-we-do" || route === "/portfolio"
+      ? offerBlock
+      : "";
 
   const serviceList =
     route === "/what-we-do"
