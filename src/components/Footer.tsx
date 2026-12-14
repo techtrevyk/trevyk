@@ -131,6 +131,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenArchitectureModal }) => {
                 for Indian schools plus custom software when a product alone is
                 not enough.
               </p>
+
+              {/* Keep this as a followable link so TechBehemoths can verify it. */}
+              <a
+                href="https://techbehemoths.com/company/trevyk-technologies"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center rounded-lg border border-[#B9A6D1]/40 bg-[#24132B]/70 px-3 py-2 text-xs font-semibold text-[#E7E1F0] transition-colors hover:border-[#E8A9C2] hover:text-[#E8A9C2]"
+                aria-label="Trevyk Technologies on TechBehemoths"
+              >
+                Verified on TechBehemoths
+              </a>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -243,7 +254,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenArchitectureModal }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-accent text-[#B9A6D1]">
           <div className="flex items-center space-x-4 text-center sm:text-left">
             <span>
-              © {new Date().getFullYear()} Trevyk Technologies. All rights
+              ©️ {new Date().getFullYear()} Trevyk Technologies. All rights
               reserved. HQ Noida · Remote worldwide.
             </span>
           </div>

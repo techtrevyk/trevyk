@@ -2,6 +2,9 @@
 *.log
 .DS_Store
 .env*
+# Listing account passwords (owner security file — do not commit)
+docs/growth/LISTING-CREDENTIALS.local.md
+**/LISTING-CREDENTIALS.local.md
 .venv-img/
 build/
 coverage/

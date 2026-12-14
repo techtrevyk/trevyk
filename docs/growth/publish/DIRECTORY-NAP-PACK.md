@@ -14,15 +14,26 @@ Use **identical** fields everywhere. Skip paid “guaranteed #1” upsells.
 
 ## Suggested order (free first)
 
-1. **Justdial** Create business → Noida → paste NAP → website www.trevyk.in
-2. **Sulekha** Same NAP
-3. **IndiaBiz / similar** Same NAP
-4. Skip Clutch until you have real reviews/consent
+### Company / agency lane → `https://www.trevyk.in`
+
+1. **Crunchbase** — claim company profile  
+2. **GoodFirms** — software + services listing  
+3. **Clutch** — claim profile now; collect real reviews later (consent)  
+4. **F6S** + **Wellfound** — startup company pages  
+5. **Justdial** / **Sulekha** / **IndiaBiz** — Noida local NAP  
+6. **DesignRush** / **Sortlist** — free agency listing if available  
+7. Skip paid “guaranteed #1” / featured until free profile + traffic prove value  
+
+Full tactics: `docs/growth/COMPANY-LISTING-AND-BACKLINK-REPORT.md`
+
+### Product lane → `https://kiduart.com` (separate)
+
+SoftwareSuggest / Techjockey / G2 (education software) — do **not** list Kiduart as if it were the Trevyk agency homepage.
 
 ## Description (paste)
 
-Trevyk Technologies (Noida) builds custom websites, web applications, and practical AI systemsagents, RAG knowledge assistants, GenAI/LLM appsplus SEO and starter growth plans. Flagship product: Kiduart School ERP. Reply within one business day: contact@trevyk.com
+Trevyk Technologies (Noida) builds custom websites, web applications, and practical AI systems—agents, RAG knowledge assistants, GenAI/LLM apps—plus SEO and starter growth plans. Flagship product: Kiduart School ERP. Reply within one business day: contact@trevyk.com
 
 ## After submit
 
-Note date in `60-DAY-GROWTH-PLAYBOOK.md` backlink table. GSC → Links may take days/weeks to show new domains.
+Note date + live listing URL in `60-DAY-GROWTH-PLAYBOOK.md` backlink table. GSC → Links may take days/weeks to show new domains. Optional UTM: `?utm_source=clutch&utm_medium=directory`.

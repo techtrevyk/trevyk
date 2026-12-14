@@ -372,10 +372,33 @@ Home 2c/9i · what-we-do 8i · technology 8i · /kiduart 7i · /about 6i · who-
 - **New doc:** `docs/growth/TRAFFIC-POSTING-PLAYBOOK.md` — LinkedIn Post B copy-paste + Dev.to + DMs + directories (primary traffic lever while Links = 0).
 - **Code pending redeploy:** SPA `OfferStrip` on `/portfolio` + `/solutions`; solutions prerender offer block.
 
+### 2026-12-05 — Company listing vs product listing report
+
+- New: `docs/growth/COMPANY-LISTING-AND-BACKLINK-REPORT.md` — full answer on listing **company** (trevyk.in) vs **product** (Kiduart), directory stack, email outreach that works, spam to avoid, 14-day checklist.
+- NAP pack expanded with Crunchbase / Clutch / GoodFirms / F6S order.
+- Reminder: Product Hunt/G2-style sites ≠ agency listing; Clutch/Crunchbase/local dirs are the company lane.
+- Owner wants agent-run **free-only** company listings (Kiduart dirs skipped). Access checklist: `docs/growth/OWNER-ACCESS-KIT.md` (Gmail, contact@, LinkedIn, OTP phone, logo/screenshots, permissions).
+
+### 2026-12-05 — Free company listing sprint (in progress)
+
+- Credentials vault (gitignored): `docs/growth/LISTING-CREDENTIALS.local.md`
+- Profile copy + assets: `docs/growth/LISTING-PROFILE.md` · `docs/growth/listing-kit/assets/`
+- **Clutch:** free profile created → https://clutch.co/profile/trevyk-technologies (Unpublished / under review). Vendor dashboard live.
+- **Crunchbase:** account `tech.trevyk@gmail.com` + Google social linked; Contributor; **add company waits ~1 business day** CB contribution enable.
+- **GoodFirms:** retried with `hello@trevyk.in` — OTP still missing in hello@ inbox/spam (same delivery gap as contact@).
+- **Wellfound:** **live** → https://wellfound.com/company/trevyk-technologies (onboarding complete).
+- **DesignRush:** **Save & Continue Later** — only 1 public client (AGL Creatives); finish when more real clients exist. Creds in vault; step2 draft open.
+- **Sortlist:** agency form submitted (session `1f07d610-…`, Software Development). Confirm page still targets **contact@trevyk.in** even after hello@ form fill — confirm mail not in hello@. Need contact@ Zoho or confirm link forwarded.
+- **Justdial:** **free listing live** — Trevyk Technologies, Noida Sector 62; JD Business docid `011PXX11.XX11.261205220619.R8Z7` (**profile score ~46%**). Done: year established Sep 2026, LinkedIn, 10 IT categories, employees &lt;10, 10 photos, **10-service catalogue approved** with undercut starting prices + images (₹4499–₹39999). Skipped (honest): map pin (JD app-only), 2nd phone (only one real), fake reviews/turnover. KYC still needs owner docs. Dashboard “Catalogue Missing” card can lag behind wap catalogue.
+- **F6S:** blocked by bot wall on automation IP.
+- **IndiaMART:** skipped (no GSTIN).
+- LinkedIn posts: owner-only (not by agent).
+
 ## Next actions (agent do these in order)
 
-1. **You:** Deploy portfolio/solutions OfferStrip pass.
-2. **You (this week — traffic):** Post LinkedIn **Post B** from `TRAFFIC-POSTING-PLAYBOOK.md`; publish Dev.to draft; 1–2 directories; 10 warm Free Audit DMs (NCR).
-3. **You:** GSC Request indexing on `/portfolio`, `/work/ai-agents`, `/work/website-development-noida`, `/work/rag-vs-fine-tuning`, `/ai`.
-4. **You:** GA4 mark `generate_lead` Key event + Realtime QA.
-5. GBP only when a permanent address exists.
+1. Sortlist confirm + GoodFirms OTP via Zoho (`hello@` / `contact@`).
+2. Justdial leftovers (owner): KYC docs + map pin in JD app (catalogue already live with 10 priced services); then Sulekha.
+3. DesignRush deferred until ≥2–3 real clients; then Sortlist profile finish.
+4. **You (this week — traffic + links):** LinkedIn Post B (you post); Dev.to.
+5. **You:** Kiduart product directories separately when ready.
+6. GBP only when a permanent address exists.
