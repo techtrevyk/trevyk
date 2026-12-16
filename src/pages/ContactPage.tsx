@@ -148,10 +148,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           data.error || "Could not send your message. Please try again.",
         );
       }
-      trackContactSubmit(
-        leadLane,
-        activeOffer ?? undefined,
-      );
+      trackContactSubmit(leadLane, activeOffer ?? undefined);
       if (bookingAudit) markOfferConverted();
       setSubmitted(true);
     } catch (err: unknown) {
@@ -462,8 +459,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                     />
                     <span>
                       I agree Trevyk may contact me about this enquiry on email
-                      or WhatsApp. See our approach to privacy on this form—
-                      we use details only to reply.
+                      or WhatsApp. See our approach to privacy on this form— we
+                      use details only to reply.
                     </span>
                   </label>
 
@@ -570,6 +567,20 @@ function ReachDirectlySection({
           />
         ))}
       </ul>
+
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 lg:grid-cols-2 lg:gap-6 xl:gap-8">
+        <a
+          href="https://techbehemoths.com/company/trevyk-technologies"
+          target="_blank"
+          rel="noopener"
+          data-techbehemoths-verification
+        >
+          <img
+            src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+            alt="TechBehemoths Verification"
+          />
+        </a>
+      </div>
     </section>
   );
 }
