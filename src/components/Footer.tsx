@@ -254,7 +254,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenArchitectureModal }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-accent text-[#B9A6D1]">
           <div className="flex items-center space-x-4 text-center sm:text-left">
             <span>
-              ©️ {new Date().getFullYear()} Trevyk Technologies. All rights
+              © {new Date().getFullYear()} Trevyk Technologies. All rights
               reserved. HQ Noida · Remote worldwide.
             </span>
           </div>
