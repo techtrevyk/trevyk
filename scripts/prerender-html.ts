@@ -343,6 +343,7 @@ function bodyFor(route: string): string {
         ${faqBlock && !guide ? faqBlock : ""}
         ${related.length ? `<h2>Related</h2>${linkList(related)}` : ""}
         <p><a href="${escapeHtml(KIDUART_URL)}">Kiduart</a> · <a href="mailto:contact@trevyk.com">contact@trevyk.com</a></p>
+        ${route === "/" ? '<a href="https://techbehemoths.com/company/trevyk-technologies" target="_blank" rel="noopener" data-techbehemoths-verification><img src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg" alt="TechBehemoths Verification" width="160" height="40" loading="eager" decoding="async"></a>' : ""}
       </article>
       <!-- trevyk-static-end -->`;
 }

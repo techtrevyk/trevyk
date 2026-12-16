@@ -172,16 +172,22 @@ export function SiteFooter({
                 </PlumLink>{" "}
                 {brand.flagshipTail}
               </p>
-              {/* Keep this a followable anchor so TechBehemoths can find it
-                  while verifying the public homepage. */}
+              {/* Keep the verification badge in server-rendered footer HTML. */}
               <a
                 href="https://techbehemoths.com/company/trevyk-technologies"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center rounded-full border border-plum-neutral/35 px-4 py-2 text-sm font-medium text-plum-neutral transition hover:border-plum-accent/50 hover:bg-plum-primary/25 hover:text-plum-accent"
-                aria-label="Trevyk Technologies on TechBehemoths"
+                rel="noopener"
+                data-techbehemoths-verification
+                className="mt-5 inline-flex items-center rounded-md bg-white/95 p-2 transition hover:bg-white"
               >
-                Verified on TechBehemoths
+                <img
+                  src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                  alt="TechBehemoths Verification"
+                  width="160"
+                  height="40"
+                  loading="eager"
+                  decoding="async"
+                />
               </a>
               <div className="mt-8 flex flex-wrap gap-3">
                 <PlumLink
