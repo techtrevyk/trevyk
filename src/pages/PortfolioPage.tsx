@@ -1,14 +1,17 @@
-import React from "react";
-import { PortfolioHeroSection } from "../components/portfolio/PortfolioHeroSection";
-import { PortfolioProjectsSection } from "../components/portfolio/PortfolioProjectsSection";
-import { OfferStrip } from "../components/offers/OfferStrip";
+import { useNavigate } from "react-router-dom";
+import { PortfolioPage as GeneratedPortfolioPage } from "../features/portfolio";
 
-export const PortfolioPage: React.FC = () => {
+export const PortfolioPage = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="relative overflow-hidden">
-      <PortfolioHeroSection />
-      <PortfolioProjectsSection />
-      <OfferStrip surface="portfolio_inline" />
-    </div>
+    <GeneratedPortfolioPage
+      stickyOffset={64}
+      contactHref="/contact"
+      onContactClick={({ subject }) => {
+        const query = subject ? `?subject=${encodeURIComponent(subject)}` : "";
+        navigate(`/contact${query}`);
+      }}
+    />
   );
 };

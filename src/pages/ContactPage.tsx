@@ -75,6 +75,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
   const [searchParams] = useSearchParams();
   const offerFromUrl = parseOfferId(searchParams.get("offer"));
   const intentParam = searchParams.get("intent") as OfferIntent | null;
+  const subjectFromUrl = searchParams.get("subject");
 
   const [need, setNeed] = useState<ContactNeed>("custom-web");
   const [intent, setIntent] = useState<OfferIntent | null>(null);
@@ -94,12 +95,18 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
   useEffect(() => {
     if (offerFromUrl) setActiveOffer(offerFromUrl);
+    if (subjectFromUrl) {
+      setFormData((current) => ({
+        ...current,
+        scope: `Enquiry: ${subjectFromUrl}`.slice(0, MESSAGE_MAX),
+      }));
+    }
     if (intentParam && OFFER_INTENT_CHIPS.some((c) => c.id === intentParam)) {
       setIntent(intentParam);
       const chip = OFFER_INTENT_CHIPS.find((c) => c.id === intentParam);
       if (chip) setNeed(chip.need);
     }
-  }, [offerFromUrl, intentParam]);
+  }, [offerFromUrl, intentParam, subjectFromUrl]);
 
   const formType = needToApiType(need);
   const leadLane = need === "kiduart" ? "kiduart" : need;
