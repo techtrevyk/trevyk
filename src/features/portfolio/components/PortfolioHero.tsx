@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { HERO_DATA, PORTFOLIO_CHAPTERS } from '../portfolio.data';
 import type { ContactEnquiryContext } from '../portfolio.types';
@@ -41,8 +41,6 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
   onContactClick,
   onNavigateToChapter,
 }) => {
-  const [imgFailed, setImgFailed] = useState(false);
-
   const handleExploreClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     onNavigateToChapter('chapter-05-selected-work');
@@ -71,18 +69,14 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
       className={styles.heroSection}
       aria-labelledby="trevyk-portfolio-hero-heading"
     >
+      <img
+        src={heroImgUrl}
+        alt=""
+        className={styles.heroBackgroundImage}
+        aria-hidden="true"
+      />
+      <div className={styles.heroBackgroundScrim} aria-hidden="true" />
       <div className={styles.container}>
-        <div className={styles.heroTopMeta}>
-          <div className={styles.brandLockup}>
-            <TrevykBrandMark size={36} />
-            <div className={styles.brandNameText}>
-              <span className={styles.brandWordmark}>TREVYK</span>
-              <span className={styles.brandSub}>TECHNOLOGIES</span>
-            </div>
-          </div>
-          <span className={styles.heroDocumentTag}>{HERO_DATA.eyebrow}</span>
-        </div>
-
         <div className={styles.heroGrid}>
           <div className={styles.heroContent}>
             <p className={styles.heroDisciplines}>
@@ -111,33 +105,6 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
                 <span>{HERO_DATA.secondaryCta}</span>
                 <ArrowRight size={17} aria-hidden="true" />
               </a>
-            </div>
-          </div>
-
-          <div className={styles.heroVisualFrame}>
-            {!imgFailed ? (
-              <img
-                src={heroImgUrl}
-                alt={HERO_DATA.heroImageAlt}
-                className={styles.heroVisualImg}
-                referrerPolicy="no-referrer"
-                onError={() => setImgFailed(true)}
-              />
-            ) : (
-              <div
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  minHeight: '300px',
-                  background:
-                    'radial-gradient(circle at 55% 45%, rgba(244,214,217,0.22), rgba(52,26,63,0.95) 68%)',
-                }}
-              />
-            )}
-            <div className={styles.heroVisualScrim} aria-hidden="true" />
-            <div className={styles.heroVisualCaption}>
-              <span>Trevyk Technologies</span>
-              <span>{HERO_DATA.websiteDisplay}</span>
             </div>
           </div>
         </div>

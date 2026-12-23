@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUp, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import type { PortfolioChapter } from '../portfolio.types';
 import styles from '../PortfolioPage.module.css';
 
@@ -8,7 +8,6 @@ interface ChapterNavigationProps {
   activeChapterId: string;
   readingProgress: number;
   onNavigateToChapter: (chapterId: string) => void;
-  onBackToTop: () => void;
 }
 
 export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
@@ -16,7 +15,6 @@ export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
   activeChapterId,
   readingProgress,
   onNavigateToChapter,
-  onBackToTop,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -66,7 +64,6 @@ export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
                     isActive ? styles.chapterNavLinkActive : ''
                   }`}
                 >
-                  <span className={styles.chapterNavNum}>{chapter.number}</span>
                   <span>{chapter.shortLabel}</span>
                 </a>
               </li>
@@ -83,7 +80,7 @@ export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
             aria-controls="trevyk-mobile-chapter-drawer"
           >
             <span className={styles.mobileNavCurrent}>
-              {activeChapter.number} · {activeChapter.label}
+              {activeChapter.label}
             </span>
             {mobileOpen ? (
               <ChevronUp size={16} aria-hidden="true" />
@@ -92,26 +89,7 @@ export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={onBackToTop}
-            className={styles.backToTopBtn}
-            aria-label="Back to top of portfolio"
-          >
-            <ArrowUp size={15} aria-hidden="true" />
-            <span>Top</span>
-          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={onBackToTop}
-          className={`${styles.backToTopBtn} ${styles.desktopOnlyBackToTop}`}
-          aria-label="Back to top of portfolio"
-        >
-          <ArrowUp size={15} aria-hidden="true" />
-          <span>Top</span>
-        </button>
       </nav>
 
       {mobileOpen ? (
@@ -130,7 +108,6 @@ export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
                   isActive ? styles.chapterNavLinkActive : ''
                 }`}
               >
-                <span className={styles.chapterNavNum}>{chapter.number}</span>
                 <span>{chapter.label}</span>
               </a>
             );

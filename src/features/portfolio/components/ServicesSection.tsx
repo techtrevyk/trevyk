@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SERVICE_CATEGORIES } from '../portfolio.data';
 import type { ServiceCategory } from '../portfolio.types';
-import { SectionHeading } from './SectionHeading';
 import styles from '../PortfolioPage.module.css';
 
 interface ServicesSectionProps {
@@ -22,14 +21,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [specimenToggleOn, setSpecimenToggleOn] = useState(true);
-
-  const handleJump = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState(
+    SERVICE_CATEGORIES[0].id,
+  );
 
   const renderServicesGrid = (category: ServiceCategory) => {
     const isDark = category.theme === 'dark';
@@ -65,36 +60,39 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       aria-labelledby="chapter-03-heading"
     >
       <div className={styles.container}>
-        <SectionHeading
-          chapterNumber="03"
-          eyebrow="Services & Capabilities"
-          title="Seven Specialized Disciplines Under One Roof."
-          lead="Software engineering, web and mobile experiences, applied artificial intelligence, automation, design systems, digital growth, and cloud foundations."
-          headingId="chapter-03-heading"
-        />
+        <header className={styles.servicesDeepDiveHeader}>
+          <div className={styles.chapterEyebrowRow}>
+            <span className={styles.chapterIndex}>03</span>
+            <span className={styles.eyebrowDivider} aria-hidden="true" />
+            <span className={styles.chapterEyebrow}>Services &amp; Capabilities Deep Dive</span>
+          </div>
+          <h2 id="chapter-03-heading" className={styles.servicesDeepDiveTitle}>
+            {SERVICE_CATEGORIES.find((category) => category.id === selectedCategoryId)?.headline}
+          </h2>
+        </header>
 
         <nav
           className={styles.servicesIndexBar}
           aria-label="Jump to service category"
         >
           {SERVICE_CATEGORIES.map((category) => (
-            <a
+            <button
               key={category.id}
-              href={`#${category.id}`}
-              onClick={(e) => handleJump(e, category.id)}
-              className={styles.serviceJumpBtn}
+              type="button"
+              onClick={() => setSelectedCategoryId(category.id)}
+              className={`${styles.serviceJumpBtn} ${
+                selectedCategoryId === category.id ? styles.serviceJumpBtnActive : ''
+              }`}
+              aria-pressed={selectedCategoryId === category.id}
             >
               <span className={styles.tabular}>{category.number}</span>
               <span>{category.title}</span>
-            </a>
+            </button>
           ))}
         </nav>
 
-        {SERVICE_CATEGORIES.map((category) => {
-          const isDark = category.theme === 'dark';
-          const blockClass = isDark
-            ? styles.serviceCategoryBlockDark
-            : styles.serviceCategoryBlockLight;
+        {SERVICE_CATEGORIES.filter((category) => category.id === selectedCategoryId).map((category) => {
+          const blockClass = styles.serviceCategoryBlockReference;
           const hasImage =
             Boolean(category.illustrationSrc) && !failedImages[category.id];
 
@@ -121,15 +119,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                         {category.title} · {category.eyebrow}
                       </span>
                     </div>
-                    <h3
-                      id={`${category.id}-title`}
-                      className={styles.serviceTitle}
-                    >
-                      {category.headline}
-                    </h3>
                     <p
-                      className={styles.sectionLead}
-                      style={{ marginTop: '0.5rem' }}
+                      className={styles.serviceDetailLead}
                     >
                       {category.lead}
                     </p>
@@ -338,15 +329,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                       {category.title} · {category.eyebrow}
                     </span>
                   </div>
-                  <h3
-                    id={`${category.id}-title`}
-                    className={styles.serviceTitle}
-                  >
-                    {category.headline}
-                  </h3>
                   <p
-                    className={styles.sectionLead}
-                    style={{ marginTop: '0.5rem' }}
+                    className={styles.serviceDetailLead}
                   >
                     {category.lead}
                   </p>
@@ -434,6 +418,72 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
               {/* Individual Services Grid */}
               {renderServicesGrid(category)}
+
+              {category.id === 'service-software-engineering' ? (
+                <>
+                  <div className={styles.webMobileSubsection}>
+                    <h4 className={styles.webMobileSubsectionTitle}>
+                      Web &amp; Mobile Development
+                    </h4>
+                    <div className={styles.webMobileGrid}>
+                      {(SERVICE_CATEGORIES.find(
+                        (item) => item.id === 'service-web-mobile',
+                      )?.services || []).map((item) => (
+                        <article key={item.number} className={styles.webMobileItem}>
+                          <span className={styles.serviceItemNum}>{item.number}</span>
+                          <h5 className={styles.serviceItemTitle}>{item.title}</h5>
+                          <p className={styles.serviceItemDesc}>{item.description}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className={styles.serviceDetailBottom}>
+                    <div>
+                      <h4 className={styles.serviceDetailLabel}>Key Deliverables</h4>
+                      <ul className={styles.deliverablesList}>
+                        <li>Scoping &amp; functional architecture specification</li>
+                        <li>Role-based access &amp; multi-tenant data model</li>
+                        <li>REST API &amp; third-party integration connectors</li>
+                        <li>Staged deployment, documentation &amp; source handover</li>
+                      </ul>
+                      <h4 className={styles.serviceDetailLabel}>Practical Use Cases</h4>
+                      <ul className={styles.useCasesList}>
+                        <li>Multi-institution SaaS ERP platforms</li>
+                        <li>Structured B2B catalogues and quotation workflows</li>
+                        <li>Operational dashboards replacing spreadsheets</li>
+                        <li>Customer and field-service booking portals</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className={styles.serviceDetailLabel}>
+                        Frequently Asked Questions — Software &amp; Product
+                      </h4>
+                      {[
+                        'How do you handle existing spreadsheets or disconnected legacy tools?',
+                        'Can we launch an initial core module and expand later?',
+                        'Do we receive source code and documentation upon handover?',
+                      ].map((question, index) => (
+                        <div key={question} className={styles.faqItem}>
+                          <button
+                            type="button"
+                            onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                            aria-expanded={openFaq === index}
+                          >
+                            <span>{question}</span>
+                            <span aria-hidden>{openFaq === index ? '−' : '+'}</span>
+                          </button>
+                          {openFaq === index ? (
+                            <p>
+                              We review the current workflow first, define the smallest useful starting scope, and document the handover so your team can evolve it with confidence.
+                            </p>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : null}
 
               {/* Modern Search Terms Explained (PDF Page 13) */}
               {category.searchTerms ? (

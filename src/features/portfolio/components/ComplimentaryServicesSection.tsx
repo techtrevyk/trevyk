@@ -24,6 +24,7 @@ export const ComplimentaryServicesSection: React.FC<
   email = DEFAULT_CONTACT_DETAILS.email,
 }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [expandedOffers, setExpandedOffers] = useState<Record<string, boolean>>({});
 
   return (
     <section
@@ -46,6 +47,8 @@ export const ComplimentaryServicesSection: React.FC<
               offer.enquirySubject,
             )}`;
             const targetHref = contactHref || mailtoUrl;
+            const isExpanded = Boolean(expandedOffers[offer.number]);
+            const visibleIncludes = isExpanded ? offer.includes : offer.includes.slice(0, 5);
 
             return (
               <article key={offer.number} className={styles.offerCard}>
@@ -68,57 +71,15 @@ export const ComplimentaryServicesSection: React.FC<
                 </div>
 
                 <div className={styles.offerBody}>
-                  <div
-                    style={{
-                      fontFamily: 'var(--trevyk-font-heading)',
-                      fontSize: '0.74rem',
-                      fontWeight: 700,
-                      letterSpacing: '0.09em',
-                      textTransform: 'uppercase',
-                      color: '#F4D6D9',
-                      marginBottom: '0.45rem',
-                    }}
-                  >
-                    {offer.badge}
+                  <div className={styles.offerIntro}>
+                    <p className={styles.offerBadge}>{offer.badge} · {offer.bestFor}</p>
+                    <h3>{offer.title}</h3>
+                    <p>{offer.description}</p>
                   </div>
-                  <h3
-                    className={styles.challengeTitle}
-                    style={{ fontSize: '1.22rem', marginBottom: '0.45rem' }}
-                  >
-                    {offer.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: '0.86rem',
-                      fontWeight: 600,
-                      color: '#F4D6D9',
-                      margin: '0 0 0.65rem',
-                    }}
-                  >
-                    Best for: {offer.bestFor}
-                  </p>
-                  <p
-                    className={styles.challengeDesc}
-                    style={{ marginBottom: '1.25rem' }}
-                  >
-                    {offer.description}
-                  </p>
 
-                  <div
-                    style={{
-                      fontFamily: 'var(--trevyk-font-heading)',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      letterSpacing: '0.09em',
-                      textTransform: 'uppercase',
-                      color: '#B9A5C7',
-                      marginBottom: '0.55rem',
-                    }}
-                  >
-                    Includes
-                  </div>
+                  <div className={styles.offerDivider} />
                   <ul className={styles.offerIncludesList}>
-                    {offer.includes.map((inc) => (
+                    {visibleIncludes.map((inc) => (
                       <li key={inc} className={styles.offerIncludesItem}>
                         <Check
                           size={15}
@@ -130,7 +91,20 @@ export const ComplimentaryServicesSection: React.FC<
                     ))}
                   </ul>
 
-                  <div style={{ marginTop: 'auto' }}>
+                  {offer.includes.length > 5 ? (
+                    <button
+                      type="button"
+                      className={styles.offerSeeMore}
+                      onClick={() => setExpandedOffers((current) => ({
+                        ...current,
+                        [offer.number]: !isExpanded,
+                      }))}
+                    >
+                      {isExpanded ? 'See less' : `See more (${offer.includes.length - 5})`}
+                    </button>
+                  ) : null}
+
+                  <div className={styles.offerCtaWrap}>
                     <a
                       href={targetHref}
                       onClick={(e) => {
@@ -142,8 +116,7 @@ export const ComplimentaryServicesSection: React.FC<
                           });
                         }
                       }}
-                      className={styles.btnPrimaryOnDark}
-                      style={{ width: '100%' }}
+                      className={styles.offerCta}
                     >
                       <span>{offer.ctaLabel}</span>
                       <ArrowRight size={16} aria-hidden="true" />

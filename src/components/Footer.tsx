@@ -5,6 +5,7 @@ import {
   GraduationCap,
   Github,
   Linkedin,
+  ShieldCheck,
   Twitter,
 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
@@ -137,10 +138,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenArchitectureModal }) => {
                 href="https://techbehemoths.com/company/trevyk-technologies"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center rounded-lg border border-[#B9A6D1]/40 bg-[#24132B]/70 px-3 py-2 text-xs font-semibold text-[#E7E1F0] transition-colors hover:border-[#E8A9C2] hover:text-[#E8A9C2]"
+                className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E8A9C2]/35 bg-[#1E1024]/80 px-3.5 py-2 text-xs font-semibold text-[#E7E1F0] shadow-[0_6px_20px_rgba(0,0,0,0.18)] transition-colors hover:border-[#E8A9C2] hover:bg-[#24132B] hover:text-[#F8F6FB]"
                 aria-label="Trevyk Technologies on TechBehemoths"
               >
-                Verified on TechBehemoths
+                <ShieldCheck className="h-4 w-4 text-[#E8A9C2]" aria-hidden="true" />
+                <span>Verified on</span>
+                <span className="text-[#F8F6FB]">TechBehemoths</span>
               </a>
             </div>
 

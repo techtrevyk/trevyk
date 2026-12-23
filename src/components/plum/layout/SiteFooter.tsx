@@ -173,7 +173,7 @@ export function SiteFooter({
                 {brand.flagshipTail}
               </p>
               {/* Keep the verification badge in server-rendered footer HTML. */}
-              <a
+              <af
                 href="https://techbehemoths.com/company/trevyk-technologies"
                 target="_blank"
                 rel="noopener"
@@ -183,12 +183,20 @@ export function SiteFooter({
                 <img
                   src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
                   alt="TechBehemoths Verification"
-                  width="160"
-                  height="40"
+                  // width="160"
+                  height="15"
                   loading="eager"
                   decoding="async"
                 />
-              </a>
+              </af>
+                {/* <img
+                  src="/public/images/techbehemoths.png"
+                  alt="TechBehemoths Verification"
+                  // width="160"
+                  height="15"
+                  loading="eager"
+                  decoding="async"
+                /> */}
               <div className="mt-8 flex flex-wrap gap-3">
                 <PlumLink
                   href={brand.workCta.href}

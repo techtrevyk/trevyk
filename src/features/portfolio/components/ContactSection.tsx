@@ -1,16 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
-import {
-  CONTACT_SECTION_DATA,
-  DEFAULT_CONTACT_DETAILS,
-  HERO_DATA,
-} from '../portfolio.data';
-import type {
-  CompanyContactDetails,
-  ConfigurableField,
-  ContactEnquiryContext,
-} from '../portfolio.types';
-import { SectionHeading } from './SectionHeading';
+import { ExternalLink, Globe, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Share2, Youtube } from 'lucide-react';
+import { CONTACT_SECTION_DATA, DEFAULT_CONTACT_DETAILS } from '../portfolio.data';
+import type { CompanyContactDetails, ContactEnquiryContext } from '../portfolio.types';
 import styles from '../PortfolioPage.module.css';
 
 interface ContactSectionProps {
@@ -21,256 +12,108 @@ interface ContactSectionProps {
   showColophon: boolean;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({
-  assetBasePath,
-  contactHref,
-  onContactClick,
-  details,
-  showColophon,
-}) => {
-  const [qrFailed, setQrFailed] = useState(false);
+type InquiryTab = 'general' | 'project' | 'consultation' | 'audit';
 
-  const optionalConfirmedFields: ConfigurableField[] = [
-    details.phone,
-    details.location,
-    details.serviceCoverage,
-    details.instagram,
-    details.youtube,
-    details.whatsapp,
-    details.otherChannels,
-  ].filter(
-    (field): field is ConfigurableField =>
-      Boolean(field && field.isConfirmed && field.value.trim().length > 0),
+const TABS: { id: InquiryTab; label: string; title: string; lead: string; subject: string; fields: string[] }[] = [
+  { id: 'general', label: 'General Inquiry', title: 'General Inquiry', lead: 'Questions about Trevyk Technologies, partnerships, or capabilities.', subject: 'General Inquiry — Trevyk Technologies', fields: ['Full Name', 'Business Email', 'Company / Organization', 'Phone / WhatsApp (Optional)', 'Subject', 'Message'] },
+  { id: 'project', label: 'Project Inquiry', title: 'Tell Us About Your Project', lead: 'Share the problem, opportunity, or product you want to build.', subject: 'Project Inquiry — Trevyk Technologies', fields: ['Full Name', 'Business Email', 'Company / Organization', 'Phone / WhatsApp', 'Project Type', 'Project Details'] },
+  { id: 'consultation', label: 'Consultation Request', title: 'Book a Consultation', lead: 'Start with a focused conversation about your next digital move.', subject: 'Consultation Request — Trevyk Technologies', fields: ['Full Name', 'Business Email', 'Company / Organization', 'Phone / WhatsApp', 'Topic for Discussion', 'What would you like to explore?'] },
+  { id: 'audit', label: 'Complimentary Audit / Demo', title: 'Request a Complimentary Audit or Demo', lead: 'Choose the most relevant review or demonstration for your business.', subject: 'Complimentary Audit / Demo Request — Trevyk Technologies', fields: ['Full Name', 'Business Email', 'Company / Organization', 'Website / Product URL', 'Audit or Demo Type', 'What would you like us to review?'] },
+];
+
+const normaliseUrl = (value: string) => value.startsWith('http') ? value : `https://${value}`;
+const optionalValue = (value: string | undefined, placeholder: string) => value?.trim() || placeholder;
+
+export const ContactSection: React.FC<ContactSectionProps> = ({ assetBasePath, contactHref, onContactClick, details, showColophon }) => {
+  const [activeTab, setActiveTab] = useState<InquiryTab>('general');
+  const [qrFailed, setQrFailed] = useState(false);
+  const tab = TABS.find((item) => item.id === activeTab) ?? TABS[0];
+  const websiteHref = details.websiteUrl || '/';
+  const phoneValue = details.phone?.value.trim();
+  const whatsappValue = details.whatsapp?.value.trim();
+  const toPhoneHref = phoneValue ? `tel:${phoneValue.replace(/[^+\d]/g, '')}` : undefined;
+  const toWhatsAppHref = whatsappValue ? `https://wa.me/${whatsappValue.replace(/\D/g, '')}?text=${encodeURIComponent('Hello Trevyk Technologies, I would like to discuss a requirement.')}` : undefined;
+
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (onContactClick) {
+      onContactClick({ source: `contact-${tab.id}`, subject: tab.subject });
+      return;
+    }
+    if (contactHref) { window.location.assign(contactHref); return; }
+    window.location.href = `mailto:${details.email}?subject=${encodeURIComponent(tab.subject)}`;
+  };
+
+  const channel = (label: string, value: string, href?: string, icon?: React.ReactNode, external = false) => (
+    <div className={styles.contactChannel} key={label}>
+      {icon}<div><span>{label}</span>{href ? <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{value}{external && <ExternalLink size={13} />}</a> : <b>{value}</b>}</div>
+    </div>
   );
 
-  const mailtoProjectHref = `mailto:${details.email}?subject=${encodeURIComponent(
-    'Project Enquiry — Trevyk Technologies',
-  )}`;
-
-  const primaryHref = contactHref || mailtoProjectHref;
-
   return (
-    <section
-      id="chapter-10-contact"
-      className={`${styles.sectionDark} ${styles.sectionSubtleBorderTop}`}
-      aria-labelledby="chapter-10-heading"
-    >
+    <section id="chapter-10-contact" className={styles.contactNextSection} aria-labelledby="chapter-10-heading">
       <div className={styles.container}>
-        <div className={styles.contactGrid}>
-          <div>
-            <SectionHeading
-              chapterNumber="10"
-              eyebrow={CONTACT_SECTION_DATA.eyebrow}
-              title={CONTACT_SECTION_DATA.headline}
-              lead={CONTACT_SECTION_DATA.lead}
-              headingId="chapter-10-heading"
-            />
+        <header className={styles.contactNextHeader}>
+          <p>10 — Contact · Your Next Step Starts Here</p>
+          <h2 id="chapter-10-heading">Let&apos;s Build Something Meaningful Together.</h2>
+          <div>Whether you&apos;re launching a new idea, improving existing systems or exploring intelligent automation, let&apos;s discuss what&apos;s possible.</div>
+          <strong>{CONTACT_SECTION_DATA.connectTopics.join(' · ')}</strong>
+        </header>
 
-            <div style={{ marginBottom: '1.75rem' }}>
-              <div
-                style={{
-                  fontFamily: 'var(--trevyk-font-heading)',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.09em',
-                  textTransform: 'uppercase',
-                  color: '#B9A5C7',
-                  marginBottom: '0.45rem',
-                }}
-              >
-                Let&apos;s Connect For
-              </div>
-              <p
-                style={{
-                  fontFamily: 'var(--trevyk-font-heading)',
-                  fontSize: '0.98rem',
-                  fontWeight: 600,
-                  color: '#F4D6D9',
-                  margin: 0,
-                }}
-              >
-                {CONTACT_SECTION_DATA.connectTopics.join(' · ')}
-              </p>
+        <div className={styles.contactNextGrid}>
+          <div className={styles.contactFormPanel}>
+            <div className={styles.contactTabs} role="tablist" aria-label="Inquiry type">
+              {TABS.map((item) => <button key={item.id} type="button" role="tab" aria-selected={activeTab === item.id} className={activeTab === item.id ? styles.contactTabActive : styles.contactTab} onClick={() => setActiveTab(item.id)}>{item.label}</button>)}
             </div>
-
-            <div className={styles.heroActions}>
-              <a
-                href={primaryHref}
-                onClick={(e) => {
-                  if (onContactClick) {
-                    e.preventDefault();
-                    onContactClick({
-                      source: 'chapter-10-contact',
-                      subject: 'Project Enquiry — Trevyk Technologies',
-                    });
-                  }
-                }}
-                className={styles.btnPrimaryOnDark}
-              >
-                <span>{CONTACT_SECTION_DATA.primaryCta}</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </a>
-              <a
-                href={mailtoProjectHref}
-                className={styles.btnSecondaryOnDark}
-              >
-                <Mail size={16} aria-hidden="true" />
-                <span>{details.email}</span>
-              </a>
-            </div>
-
-            <div className={styles.contactChannelsGrid}>
-              <div>
-                <div
-                  className={styles.metaLabel}
-                  style={{ color: '#B9A5C7', marginBottom: '0.25rem' }}
-                >
-                  Email
-                </div>
-                <a
-                  href={`mailto:${details.email}`}
-                  className={styles.inlineLink}
-                  style={{
-                    color: '#FFFFFF',
-                    fontSize: '1.05rem',
-                    fontWeight: 700,
-                  }}
-                >
-                  {details.email}
-                </a>
+            <form onSubmit={submit} className={styles.contactForm}>
+              <h3>{tab.title}</h3><p>{tab.lead}</p>
+              <div className={styles.contactFields}>
+                {tab.fields.map((field, index) => {
+                  const area = index === tab.fields.length - 1;
+                  const type = field.includes('Email') ? 'email' : field.includes('Phone') ? 'tel' : 'text';
+                  const required = !field.includes('Optional');
+                  return <label key={field} className={area ? styles.contactFieldWide : undefined}>{field}{required ? ' *' : ''}{area ? <textarea required={required} placeholder={`Tell us about your ${tab.id === 'general' ? 'business goals, challenge, or question' : 'requirements'}`} /> : <input type={type} required={required} placeholder={field.includes('Email') ? 'you@company.com' : field.includes('Phone') ? '+91 ...' : `Your ${field.toLowerCase()}`} />}</label>;
+                })}
               </div>
-
-              <div>
-                <div
-                  className={styles.metaLabel}
-                  style={{ color: '#B9A5C7', marginBottom: '0.25rem' }}
-                >
-                  Website
-                </div>
-                <a
-                  href={details.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.inlineLink}
-                  style={{
-                    color: '#FFFFFF',
-                    fontSize: '1.05rem',
-                    fontWeight: 700,
-                  }}
-                >
-                  <span>{details.websiteDisplay}</span>
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              </div>
-
-              <div>
-                <div
-                  className={styles.metaLabel}
-                  style={{ color: '#B9A5C7', marginBottom: '0.25rem' }}
-                >
-                  LinkedIn
-                </div>
-                <a
-                  href={details.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.inlineLink}
-                  style={{ color: '#DFD2E8', fontSize: '0.94rem' }}
-                >
-                  <span>{details.linkedinDisplay}</span>
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              </div>
-
-              {optionalConfirmedFields.map((field) => (
-                <div key={field.label}>
-                  <div
-                    className={styles.metaLabel}
-                    style={{ color: '#B9A5C7', marginBottom: '0.25rem' }}
-                  >
-                    {field.label}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--trevyk-font-heading)',
-                      fontSize: '0.95rem',
-                      fontWeight: 600,
-                      color: '#FFFFFF',
-                    }}
-                  >
-                    {field.value}
-                  </div>
-                </div>
-              ))}
-            </div>
+              <div className={styles.contactFormFooter}><span>Direct inquiries are handled confidentially at {details.email}.</span><button type="submit"><Send size={16} />Submit Request</button></div>
+            </form>
           </div>
 
-          <div className={styles.contactCardBox}>
-            <img
-              src={`${assetBasePath}${HERO_DATA.heroImage}`}
-              alt={HERO_DATA.heroImageAlt}
-              loading="lazy"
-              className={styles.contactBgImg}
-              referrerPolicy="no-referrer"
-            />
-            <div className={styles.contactQrPanel}>
-              <div>
-                <div
-                  style={{
-                    fontFamily: 'var(--trevyk-font-heading)',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.09em',
-                    textTransform: 'uppercase',
-                    color: '#F4D6D9',
-                    marginBottom: '0.35rem',
-                  }}
-                >
-                  Direct Digital Access
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--trevyk-font-heading)',
-                    fontSize: '1.05rem',
-                    fontWeight: 700,
-                    color: '#FFFFFF',
-                  }}
-                >
-                  {CONTACT_SECTION_DATA.qrCaption}
-                </div>
-                <div
-                  style={{
-                    fontSize: '0.86rem',
-                    color: '#DFD2E8',
-                    marginTop: '0.25rem',
-                  }}
-                >
-                  Technology partnerships · Software &amp; AI delivery
+          <aside className={styles.contactDetailsPanel}>
+            <h3>Direct Channels</h3>
+            {channel('Email', details.email, `mailto:${details.email}`, <Mail />)}
+            {channel('Website', details.websiteDisplay, websiteHref, <Globe />, true)}
+            {channel('Phone', optionalValue(phoneValue, '[Editable phone number]'), toPhoneHref, <Phone />)}
+            {channel('LinkedIn', details.linkedinDisplay, details.linkedinUrl, <Linkedin />, true)}
+            <div className={styles.contactDetailsDivider} />
+            <h3>Company Details &amp; Channels</h3>
+            <div className={styles.contactDetailsList}>
+              {channel('Location', optionalValue(details.location?.value, '[City, State, Country]'), details.location?.value ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(details.location.value)}` : undefined, <MapPin />, true)}
+              {channel('Service coverage', optionalValue(details.serviceCoverage?.value, '[Regions served]'), undefined, <Globe />)}
+              {channel('Instagram', optionalValue(details.instagram?.value, '[Instagram handle]'), details.instagram?.value ? normaliseUrl(details.instagram.value) : undefined, <Instagram />, true)}
+              {channel('YouTube', optionalValue(details.youtube?.value, '[YouTube channel]'), details.youtube?.value ? normaliseUrl(details.youtube.value) : undefined, <Youtube />, true)}
+              {channel('WhatsApp Business', optionalValue(whatsappValue, '[WhatsApp number]'), toWhatsAppHref, <MessageCircle />)}
+              <div className={styles.contactSocialChannels}>
+                <Share2 aria-hidden="true" />
+                <div>
+                  <span>Other Channels</span>
+                  <div>
+                  <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">𝕏</a>
+                  <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                  <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer" aria-label="Threads">@</a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                  </div>
                 </div>
               </div>
-
-              {!qrFailed ? (
-                <div className={styles.qrImageBox}>
-                  <img
-                    src={`${assetBasePath}${CONTACT_SECTION_DATA.qrCodeSrc}`}
-                    alt={CONTACT_SECTION_DATA.qrCodeAlt}
-                    loading="lazy"
-                    style={{ width: '100%', height: '100%' }}
-                    referrerPolicy="no-referrer"
-                    onError={() => setQrFailed(true)}
-                  />
-                </div>
-              ) : null}
             </div>
-          </div>
+          </aside>
+
+          <a href={websiteHref} className={styles.contactQrCard} aria-label="Visit Trevyk home page">
+            {!qrFailed && <div className={styles.qrImageBox}><img src={`${assetBasePath}${CONTACT_SECTION_DATA.qrCodeSrc}`} alt={CONTACT_SECTION_DATA.qrCodeAlt} onError={() => setQrFailed(true)} /></div>}
+            <div><span>Quick Access</span><strong>Scan to visit {details.websiteDisplay}</strong><p>Remote-first collaboration · Contact channels centralised in one place.</p></div>
+          </a>
         </div>
-
-        {showColophon ? (
-          <div className={styles.colophonBar}>
-            <span>{CONTACT_SECTION_DATA.colophon}</span>
-            <span>{DEFAULT_CONTACT_DETAILS.websiteDisplay}</span>
-          </div>
-        ) : null}
+        {showColophon && <div className={styles.contactColophon}>{CONTACT_SECTION_DATA.colophon}</div>}
       </div>
     </section>
   );

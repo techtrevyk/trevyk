@@ -126,11 +126,11 @@ export const HERO_DATA = {
 export const ABOUT_DATA = {
   chapterTitle: 'About Trevyk',
   introEyebrow: 'Who We Are',
-  introHeading: 'Your Technology Partner for Digital Growth.',
-  introLead: 'Connecting business objectives with purposeful technology.',
+  introHeading: 'Technology That Earns Its Keep.',
+  introLead: 'Clearer growth paths, built around the way your business works.',
   paragraphs: [
-    'Established in September 2026, Trevyk Technologies is a technology solutions company focused on software engineering, artificial intelligence, digital experiences and business growth.',
-    'We help businesses transform ideas into functional digital products, simplify operational workflows and build meaningful online experiences through solutions designed around their requirements.',
+    'Trevyk Technologies partners with schools and businesses that want clearer growth paths. We start with the real problem, then bring together websites, software, search and campaigns, and practical AI to move it forward.',
+    'The work can mean getting found by the right people, turning enquiries into action, simplifying day-to-day operations, or applying AI where it genuinely helps. The mix is shaped around how your organisation works, not a fixed package.',
   ],
   visualImage: '/illustrations/about-trevyk-pillars.jpg',
   visualAlt: 'Balanced architectural pillars and sphere illustrating connected business technology',
@@ -159,11 +159,11 @@ export const ABOUT_DATA = {
     },
   },
   purposeEyebrow: 'What Drives Us',
-  purposeHeading: 'Technology With Purpose. Progress With Direction.',
+  purposeHeading: 'Turning Ideas Into Real Progress.',
   vision:
-    'To make purposeful technology accessible to businesses and help them evolve through meaningful digital transformation.',
+    'To make purposeful technology accessible to schools and businesses, helping them grow with systems that fit how they work.',
   mission:
-    'To design and deliver reliable software, intelligent automation and digital experiences that address real business challenges.',
+    'To deliver practical, reliable software, digital growth support and intelligent automation that address real business challenges.',
 };
 
 export const SOLUTION_PILLARS: SolutionPillar[] = [
@@ -208,22 +208,22 @@ export const CORE_PRINCIPLES: CorePrinciple[] = [
   {
     number: '01',
     title: 'Business First',
-    description: 'Understand the problem before defining the solution.',
+    description: 'Understand the challenge, the users and the goals before defining the solution.',
   },
   {
     number: '02',
     title: 'Purposeful Innovation',
-    description: 'Apply technology where it creates meaningful value.',
+    description: 'Use technology and AI where they create clear, practical value.',
   },
   {
     number: '03',
     title: 'Transparency',
-    description: 'Maintain clarity throughout the delivery process.',
+    description: 'Keep scope, decisions and progress clear throughout delivery.',
   },
   {
     number: '04',
     title: 'Continuous Evolution',
-    description: 'Build solutions with future improvements in mind.',
+    description: 'Build reliable foundations that can improve as needs change.',
   },
 ];
 
@@ -778,8 +778,9 @@ export const KIDUART_CASE_STUDY = {
   websiteUrl: 'https://www.kiduart.com',
   websiteDisplay: 'www.kiduart.com',
   logoSrc: '/projects/kiduart-logo.jpg',
-  visualSrc: '/projects/kiduart-visual.jpg',
-  visualAlt: 'KIDUART ascending spiral sculpture and orbiting sphere illustrating connected school operations',
+  visualSrc: '/projects/kiduart-erp-hero.png',
+  visualAlt:
+    'KIDUART School ERP hero screen showing its school management platform for Indian schools',
   architectureSrc: '/projects/kiduart-architecture.jpg',
   architectureAlt: 'Modular layered SaaS platform stack representation',
   capabilitiesHeading: 'One Platform. A Connected School.',
@@ -974,7 +975,7 @@ export const ONGOING_INITIATIVES: OngoingInitiative[] = [
     title: 'Sports Academy Management Software',
     description:
       'A proprietary product initiative focused on simplifying sports academy operations through a centralized digital management platform.',
-    illustrationSrc: '/illustrations/sports-academy-concept.jpg',
+    illustrationSrc: '/images/Sports-Academy-Management.png',
     illustrationAlt:
       'Architectural sports track and gates illustrating the upcoming Sports Academy Management Software',
     capabilities: [
@@ -1031,15 +1032,15 @@ export const CONFIRMED_TECHNOLOGIES: ConfirmedTechItem[] = [
 export const BROADER_CAPABILITIES: CapabilityGroup[] = [
   {
     category: 'Frontend',
-    items: ['React', 'JavaScript'],
+    items: ['React', 'JavaScript', 'Tailwind CSS'],
   },
   {
     category: 'Backend & APIs',
-    items: ['REST APIs'],
+    items: ['REST APIs', 'Next.js Route Handlers'],
   },
   {
     category: 'Data',
-    items: ['PostgreSQL'],
+    items: ['PostgreSQL', 'MongoDB'],
   },
   {
     category: 'AI Systems',
@@ -1308,10 +1309,10 @@ export const DEFAULT_CONTACT_DETAILS: CompanyContactDetails = {
    * Set isConfirmed: true and supply real values to display them.
    */
   phone: { label: 'Phone / WhatsApp', value: '', isConfirmed: false },
-  location: { label: 'Location', value: '', isConfirmed: false },
-  serviceCoverage: { label: 'Service Coverage', value: '', isConfirmed: false },
-  instagram: { label: 'Instagram', value: '', isConfirmed: false },
-  youtube: { label: 'YouTube', value: '', isConfirmed: false },
+  location: { label: 'Location', value: 'Greater Noida, Uttar Pradesh', isConfirmed: true },
+  serviceCoverage: { label: 'Service Coverage', value: 'Greater Noida', isConfirmed: true },
+  instagram: { label: 'Instagram', value: 'https://www.instagram.com/', isConfirmed: true },
+  youtube: { label: 'YouTube', value: 'https://www.youtube.com/', isConfirmed: true },
   whatsapp: { label: 'WhatsApp Business', value: '', isConfirmed: false },
   otherChannels: { label: 'Other Channels', value: '', isConfirmed: false },
 };

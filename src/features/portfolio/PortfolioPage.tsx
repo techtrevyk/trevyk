@@ -41,6 +41,8 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   className,
 }) => {
   const rootRef = useRef<HTMLDivElement>(null);
+  const pendingChapterIdRef = useRef<string | null>(null);
+  const chapterSettleTimerRef = useRef<number | null>(null);
   const [activeChapterId, setActiveChapterId] = useState<string>(
     PORTFOLIO_CHAPTERS[0].id,
   );
@@ -62,17 +64,43 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   const handleNavigateToChapter = useCallback((targetId: string) => {
     const el = document.getElementById(targetId);
     if (el) {
+      // A click is the source of truth until its smooth scroll has settled.
+      // Otherwise the observer briefly selects each chapter crossed en route.
+      pendingChapterIdRef.current = targetId;
+      setActiveChapterId(targetId);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // If the target is already aligned, no scroll event will fire to release
+      // the lock. A real smooth scroll immediately replaces this fallback.
+      if (chapterSettleTimerRef.current) {
+        window.clearTimeout(chapterSettleTimerRef.current);
+      }
+      chapterSettleTimerRef.current = window.setTimeout(() => {
+        chapterSettleTimerRef.current = null;
+        pendingChapterIdRef.current = null;
+      }, 700);
     }
   }, []);
 
-  const handleBackToTop = useCallback(() => {
-    const topEl = rootRef.current;
-    if (topEl) {
-      topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  useEffect(() => {
+    const releasePendingChapter = () => {
+      if (!pendingChapterIdRef.current) return;
+      if (chapterSettleTimerRef.current) {
+        window.clearTimeout(chapterSettleTimerRef.current);
+      }
+      chapterSettleTimerRef.current = window.setTimeout(() => {
+        chapterSettleTimerRef.current = null;
+        pendingChapterIdRef.current = null;
+      }, 180);
+    };
+
+    window.addEventListener('scroll', releasePendingChapter, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', releasePendingChapter);
+      if (chapterSettleTimerRef.current) {
+        window.clearTimeout(chapterSettleTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -87,6 +115,8 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (pendingChapterIdRef.current) return;
+
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort(
@@ -168,7 +198,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         activeChapterId={activeChapterId}
         readingProgress={readingProgress}
         onNavigateToChapter={handleNavigateToChapter}
-        onBackToTop={handleBackToTop}
       />
 
       <AboutSection

@@ -126,9 +126,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-[#B9A6D1]/10 bg-transparent backdrop-blur-md shadow-[inset_0_1px_0_rgba(248,246,251,0.06)]">
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-[#B9A6D1]/25 bg-[linear-gradient(100deg,rgba(25,13,31,0.98)_0%,rgba(48,27,57,0.98)_48%,rgba(29,15,35,0.98)_100%)] backdrop-blur-md shadow-[0_8px_24px_rgba(18,10,20,0.28),inset_0_1px_0_rgba(248,246,251,0.10)]">
         <div
-          className="pointer-events-none absolute inset-0 bg-[#1a0f18]/[0.03] supports-[backdrop-filter]:bg-[#1a0f18]/[0.02]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(232,169,194,0.05),transparent_32%,transparent_68%,rgba(185,166,209,0.06))]"
           aria-hidden
         />
         <div

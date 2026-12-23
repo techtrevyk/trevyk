@@ -1,16 +1,7 @@
-import React, { useState } from 'react';
-import {
-  ArrowUpRight,
-  BarChart3,
-  GitBranch,
-  Link2,
-  RefreshCw,
-  SearchX,
-  TrendingUp,
-} from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { BUSINESS_CHALLENGES, SOLUTION_PILLARS } from '../portfolio.data';
-import type { BusinessChallenge } from '../portfolio.types';
-import { TrevykBrandMark } from './PortfolioHero';
 import { SectionHeading } from './SectionHeading';
 import styles from '../PortfolioPage.module.css';
 
@@ -18,66 +9,60 @@ interface ChallengesSectionProps {
   onNavigateToChapter: (targetId: string) => void;
 }
 
-const renderChallengeIcon = (key: BusinessChallenge['iconKey']) => {
-  switch (key) {
-    case 'manual':
-      return <RefreshCw size={20} aria-hidden="true" />;
-    case 'disconnected':
-      return <Link2 size={20} aria-hidden="true" />;
-    case 'presence':
-      return <SearchX size={20} aria-hidden="true" />;
-    case 'workflows':
-      return <GitBranch size={20} aria-hidden="true" />;
-    case 'data':
-      return <BarChart3 size={20} aria-hidden="true" />;
-    case 'scaling':
-      return <TrendingUp size={20} aria-hidden="true" />;
-  }
+const PILLAR_VISUALS: Record<string, string> = {
+  '01': '/images/portfolio/portfolio-hero-devices.jpg',
+  '02': '/images/portfolio/portfolio-hero-impact.jpg',
+  '03': '/images/portfolio/portfolio-hero-collage.jpg',
+  '04': '/images/work/digital-marketing-hero.jpg',
+  '05': '/portfolio/images/hero-trevyk-sculpture.jpg',
+};
+
+const carouselSlideVariants = {
+  enter: (direction: number) => ({ opacity: 0, x: direction * 90 }),
+  center: { opacity: 1, x: 0 },
+  exit: (direction: number) => ({ opacity: 0, x: direction * -90 }),
 };
 
 export const ChallengesSection: React.FC<ChallengesSectionProps> = ({
   onNavigateToChapter,
 }) => {
-  const [selectedPillarNum, setSelectedPillarNum] = useState<string>('01');
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
 
-  const activePillar =
-    SOLUTION_PILLARS.find((p) => p.number === selectedPillarNum) ||
-    SOLUTION_PILLARS[0];
+  const filteredPillars = useMemo(() => {
+    if (activeFilter === 'all') return SOLUTION_PILLARS;
+    const selectedChallenge = BUSINESS_CHALLENGES.find(
+      (challenge) => challenge.id === activeFilter,
+    );
+    return SOLUTION_PILLARS.filter((pillar) =>
+      selectedChallenge
+        ? pillar.addressesChallenges.includes(selectedChallenge.title)
+        : true,
+    );
+  }, [activeFilter]);
 
-  const leftPillars = SOLUTION_PILLARS.filter((p) =>
-    ['05', '04'].includes(p.number),
-  );
-  const topPillar = SOLUTION_PILLARS.find((p) => p.number === '01');
-  const rightPillars = SOLUTION_PILLARS.filter((p) =>
-    ['02', '03'].includes(p.number),
-  );
+  const activePillar = filteredPillars[activeIndex] || filteredPillars[0];
 
-  const renderPillarButton = (pillar: (typeof SOLUTION_PILLARS)[number]) => {
-    const isActive = pillar.number === selectedPillarNum;
-    return (
-      <button
-        key={pillar.number}
-        type="button"
-        onClick={() => setSelectedPillarNum(pillar.number)}
-        className={`${styles.ecosystemNode} ${
-          isActive ? styles.ecosystemNodeActive : ''
-        }`}
-        aria-pressed={isActive}
-      >
-        <div className={styles.ecosystemNodeHeader}>
-          <span className={styles.ecosystemNodeNum}>{pillar.number}</span>
-          <ArrowUpRight
-            size={15}
-            aria-hidden="true"
-            style={{ color: isActive ? '#F4D6D9' : '#9677A1' }}
-          />
-        </div>
-        <h4 className={styles.ecosystemNodeTitle}>{pillar.title}</h4>
-        <p className={styles.ecosystemNodeSummary}>{pillar.summary}</p>
-        <p className={styles.ecosystemNodeAddresses}>
-          Addresses: {pillar.addressesChallenges.join(' · ')}
-        </p>
-      </button>
+  useEffect(() => {
+    setSlideDirection(1);
+    setActiveIndex(0);
+  }, [activeFilter]);
+
+  useEffect(() => {
+    if (filteredPillars.length < 2) return;
+    const carouselTimer = window.setInterval(() => {
+      setSlideDirection(1);
+      setActiveIndex((current) => (current + 1) % filteredPillars.length);
+    }, 4500);
+    return () => window.clearInterval(carouselTimer);
+  }, [filteredPillars.length]);
+
+  const moveCarousel = (direction: 1 | -1) => {
+    setSlideDirection(direction);
+    setActiveIndex(
+      (current) =>
+        (current + direction + filteredPillars.length) % filteredPillars.length,
     );
   };
 
@@ -96,121 +81,112 @@ export const ChallengesSection: React.FC<ChallengesSectionProps> = ({
           headingId="chapter-02-heading"
         />
 
-        <div className={styles.challengesGrid}>
-          {BUSINESS_CHALLENGES.map((challenge) => {
-            const isHighlighted = challenge.solvedByPillars.includes(
-              selectedPillarNum,
-            );
-            return (
-              <article
-                key={challenge.id}
-                className={styles.challengeItem}
-                style={{
-                  borderTopColor: isHighlighted
-                    ? 'rgba(244, 214, 217, 0.55)'
-                    : undefined,
-                }}
-              >
-                <div
-                  className={styles.challengeIconBox}
-                  style={{
-                    backgroundColor: isHighlighted
-                      ? 'rgba(244, 214, 217, 0.18)'
-                      : undefined,
-                  }}
-                >
-                  {renderChallengeIcon(challenge.iconKey)}
-                </div>
-                <div>
-                  <h3 className={styles.challengeTitle}>{challenge.title}</h3>
-                  <p className={styles.challengeDesc}>{challenge.description}</p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <p className={styles.challengeLeadNote}>
-          We begin by understanding where your business stands and identifying
-          where technology can make a meaningful difference.
-        </p>
-
-        {/* Connected Solution Ecosystem (PDF Page 7) */}
         <div className={styles.ecosystemBlock}>
-          <SectionHeading
-            eyebrow="From Challenges to Solutions"
-            title="A Connected Ecosystem of Technology Solutions."
-            lead="Five solution pillars, each mapped to the business challenges it addresses."
-            as="h3"
-          />
-
-          <p className={styles.ecosystemInteractiveHint}>
-            Select a solution pillar to highlight its target challenges:{' '}
-            <strong>
-              {activePillar.number} {activePillar.title}
-            </strong>{' '}
-            → {activePillar.addressesChallenges.join(', ')}.
+          <p className={styles.ecosystemOverline}>
+            From challenges to solutions
+          </p>
+          <p className={styles.ecosystemIntro}>
+            Filter our five solution pillars by the operational challenge you
+            want to address, then explore the capability that fits.
           </p>
 
-          {topPillar ? (
-            <div style={{ maxWidth: '460px', margin: '0 auto 1.25rem' }}>
-              {renderPillarButton(topPillar)}
-            </div>
-          ) : null}
-
-          <div className={styles.ecosystemDiagram}>
-            <div className={styles.ecosystemCol}>
-              {leftPillars.map(renderPillarButton)}
-            </div>
-
-            <div className={styles.ecosystemCenter}>
-              <TrevykBrandMark size={40} />
-              <div
-                style={{
-                  marginTop: '0.6rem',
-                  fontFamily: 'var(--trevyk-font-heading)',
-                  fontWeight: 800,
-                  fontSize: '0.95rem',
-                  letterSpacing: '0.16em',
-                  color: '#FFFFFF',
-                }}
+          <div
+            className={styles.challengeFilters}
+            aria-label="Filter solution pillars by business challenge"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveFilter('all')}
+              className={`${styles.challengeFilter} ${
+                activeFilter === 'all' ? styles.challengeFilterActive : ''
+              }`}
+              aria-pressed={activeFilter === 'all'}
+            >
+              All 5 Pillars
+            </button>
+            {BUSINESS_CHALLENGES.map((challenge) => (
+              <button
+                key={challenge.id}
+                type="button"
+                onClick={() => setActiveFilter(challenge.id)}
+                className={`${styles.challengeFilter} ${
+                  activeFilter === challenge.id
+                    ? styles.challengeFilterActive
+                    : ''
+                }`}
+                aria-pressed={activeFilter === challenge.id}
               >
-                TREVYK
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--trevyk-font-heading)',
-                  fontSize: '0.65rem',
-                  letterSpacing: '0.2em',
-                  color: '#DFD2E8',
-                }}
-              >
-                TECHNOLOGIES
-              </div>
-              <div className={styles.ecosystemCenterCaption}>
-                <a
-                  href={`#${activePillar.targetServiceId}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateToChapter(activePillar.targetServiceId);
-                  }}
-                  className={styles.inlineLink}
-                  style={{ color: '#F4D6D9', fontSize: '0.78rem' }}
-                >
-                  Explore {activePillar.number} Capabilities
-                </a>
-              </div>
-            </div>
-
-            <div className={styles.ecosystemCol}>
-              {rightPillars.map(renderPillarButton)}
-            </div>
+                {challenge.title}
+              </button>
+            ))}
           </div>
 
-          <p className={styles.ecosystemFooterNote}>
-            Start with one requirement. Evolve into a connected digital
-            ecosystem.
-          </p>
+          {activePillar ? (
+            <div className={styles.pillarCarousel} aria-live="polite">
+              <div className={styles.pillarCarouselStage}>
+                <AnimatePresence initial={false} custom={slideDirection} mode="sync">
+                  <motion.article
+                    key={`${activeFilter}-${activePillar.number}`}
+                    custom={slideDirection}
+                    variants={carouselSlideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className={styles.pillarCarouselCard}
+                  >
+                    <div
+                      className={styles.pillarCarouselVisual}
+                      style={{
+                        backgroundImage: `url(${PILLAR_VISUALS[activePillar.number]})`,
+                      }}
+                      aria-hidden="true"
+                    />
+                    <div className={styles.pillarCarouselContent}>
+                      <div className={styles.pillarCarouselMeta}>
+                        <span>{activePillar.number} · Solution pillar</span>
+                        <span>{activeIndex + 1} / {filteredPillars.length}</span>
+                      </div>
+                      <h3 className={styles.pillarCarouselTitle}>{activePillar.title}</h3>
+                      <p className={styles.pillarCarouselSummary}>{activePillar.summary}</p>
+                      <p className={styles.pillarCarouselAddresses}>
+                        Addresses: {activePillar.addressesChallenges.join(' · ')}
+                      </p>
+                      <a
+                        href={`#${activePillar.targetServiceId}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigateToChapter(activePillar.targetServiceId);
+                        }}
+                        className={styles.pillarCarouselLink}
+                      >
+                        Explore this capability <span aria-hidden>→</span>
+                      </a>
+                    </div>
+                  </motion.article>
+                </AnimatePresence>
+              </div>
+
+              <div className={styles.pillarCarouselControls}>
+                <button
+                  type="button"
+                  className={styles.pillarCarouselControl}
+                  onClick={() => moveCarousel(-1)}
+                  aria-label="Show previous solution pillar"
+                >
+                  <ChevronLeft size={22} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className={styles.pillarCarouselControl}
+                  onClick={() => moveCarousel(1)}
+                  aria-label="Show next solution pillar"
+                >
+                  <ChevronRight size={22} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
